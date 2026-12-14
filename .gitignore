@@ -1,0 +1,14 @@
+# Персональные данные и результаты проверки не коммитятся
+students.csv
+submissions.csv
+report.md
+report.csv
+.collect/
+archive/
+
+# Служебное
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db

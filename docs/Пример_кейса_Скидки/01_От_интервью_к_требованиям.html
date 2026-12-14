@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От интервью к требованиям (артефакты 2–7)</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media screen{.page{padding:12mm 14mm}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>От интервью к требованиям<br>(артефакты 2–7)</h1>
+<p class="meta">Сквозной пример · Согласование индивидуальных скидок</p>
+<hr>
+
+<h2>1. Лог интервью (артефакт 2)</h2>
+<p><b>Дата:</b> 14 октября, 10:00. <b>Модель:</b> согласно Приложению А. <b>Персона:</b> Сергей Николаевич, коммерческий директор ООО «СнабТорг». <b>Продолжительность:</b> 40 минут.</p>
+
+<h3>Этап 1. Контекст</h3>
+<table>
+<thead><tr><th>№</th><th>Вопрос</th><th>Ответ</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Как устроена работа со скидками для ключевых клиентов?</td><td>Менеджер может дать скидку в пределах полномочий; выше — согласование с директором или финансовым директором</td></tr>
+<tr><td>2</td><td>Сколько сотрудников участвует?</td><td>Шесть менеджеров, коммерческий и финансовый директора</td></tr>
+<tr><td>3</td><td>Как часто требуется согласование?</td><td>40–50 раз в месяц, в сезон чаще</td></tr>
+</tbody>
+</table>
+
+<h3>Этап 2. Проблема</h3>
+<table>
+<thead><tr><th>№</th><th>Вопрос</th><th>Ответ</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>Что происходит при необходимости согласования?</td><td>Запрос уходит в мессенджер; при отсутствии ответа заявка висит</td></tr>
+<tr><td>5</td><td>Сколько времени занимает согласование?</td><td>От часа до двух дней, в среднем около суток</td></tr>
+<tr><td>6</td><td>Как часто скидка применяется без согласования?</td><td>Около 18 % случаев</td></tr>
+<tr><td>7</td><td>Почему менеджер так поступает?</td><td>Клиент ждёт; при уходе теряется не сделка, а клиент</td></tr>
+<tr><td>8</td><td>Какие потери это вызывает?</td><td>Потеря маржи; отсутствие истории решений</td></tr>
+</tbody>
+</table>
+
+<h3>Этап 3. Ограничения</h3>
+<table>
+<thead><tr><th>№</th><th>Вопрос</th><th>Ответ</th></tr></thead>
+<tbody>
+<tr><td>9</td><td>Кто принимает окончательное решение?</td><td>Коммерческий или финансовый директор; замещение не предусмотрено</td></tr>
+<tr><td>10</td><td>Что происходит при отсутствии согласующего лица?</td><td>Заявка ожидает; это одна из причин задержек</td></tr>
+<tr><td>11</td><td>Какие ограничения по срокам и бюджету?</td><td>Сезон с апреля; бюджет минимальный, своими силами</td></tr>
+<tr><td>12</td><td>Что нельзя менять в текущем порядке?</td><td>Нельзя усложнять работу менеджера: более пяти действий он выполнять не будет</td></tr>
+</tbody>
+</table>
+
+<h3>Этап 4. Ожидания</h3>
+<table>
+<thead><tr><th>№</th><th>Вопрос</th><th>Ответ</th></tr></thead>
+<tbody>
+<tr><td>13</td><td>По какому признаку вы поймёте, что проблема решена?</td><td>В системе видно, кто и когда согласовал; скидка сверх предела без согласования не проходит</td></tr>
+<tr><td>14</td><td>Что должно происходить, если согласующее лицо не отвечает?</td><td>Заявка должна помечаться как просроченная; бесконечное ожидание недопустимо</td></tr>
+<tr><td>15</td><td>Что должно происходить при попытке применить несогласованную скидку?</td><td>Система не должна позволить запись</td></tr>
+</tbody>
+</table>
+
+<p><b>Раскрытые скрытые требования:</b> отсутствие согласующего лица (вопрос 10), негативный сценарий (вопрос 15), ограничение по числу действий (вопрос 12).</p>
+
+<h3>Итоговый перечень требований</h3>
+<table>
+<thead><tr><th>ID</th><th>Требование</th><th>Источник</th></tr></thead>
+<tbody>
+<tr><td>Т-1</td><td>Решение о скидке фиксируется с указанием лица, даты и времени</td><td>Вопрос 13</td></tr>
+<tr><td>Т-2</td><td>Скидка сверх предела не применяется без согласования</td><td>Вопрос 15</td></tr>
+<tr><td>Т-3</td><td>Заявка создаётся в системе, а не в мессенджере</td><td>Вопросы 4, 13</td></tr>
+<tr><td>Т-4</td><td>Заявка, не рассмотренная в течение суток, помечается как просроченная</td><td>Вопрос 14</td></tr>
+<tr><td>Т-5</td><td>Порядок работы менеджера не усложняется</td><td>Вопрос 12</td></tr>
+</tbody>
+</table>
+
+<h2>2. Модель As-Is (артефакт 3)</h2>
+<h3>Дорожки</h3>
+<p>Клиент; менеджер по продажам; коммерческий директор; финансовый директор.</p>
+
+<h3>Последовательность</h3>
+<ol>
+<li>Начальное событие: клиент обратился с запросом.</li>
+<li>Менеджер формирует заказ клиента в системе.</li>
+<li>Менеджер определяет размер скидки.</li>
+<li>Шлюз: скидка в пределах лимита? Да — переход к шагу 9; нет — к шагу 5.</li>
+<li>Менеджер направляет запрос в мессенджер (вне системы).</li>
+<li>Коммерческий директор рассматривает запрос.</li>
+<li>Шлюз: решение принято в течение дня? Да — к шагу 9; нет — к шагу 8.</li>
+<li>Менеджер применяет скидку самостоятельно либо сообщает об отказе (обходной путь).</li>
+<li>Менеджер фиксирует скидку в заказе.</li>
+<li>Конечное событие: заказ передан в исполнение.</li>
+</ol>
+
+<h3>Точки потерь</h3>
+<table>
+<thead><tr><th>Шаг</th><th>Проблема</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>Запрос теряется в переписке</td></tr>
+<tr><td>6</td><td>Задержка при отсутствии лица</td></tr>
+<tr><td>8</td><td>Нарушение регламента, потеря маржи</td></tr>
+<tr><td>9</td><td>Основание скидки не сохраняется</td></tr>
+</tbody>
+</table>
+
+<h2>3. Матрица gap-анализа (артефакт 4)</h2>
+<table>
+<thead><tr><th>ID</th><th>Требование</th><th>Возможность типовой УНФ</th><th>Результат</th><th>Тип разрыва</th><th>Способ закрытия</th><th>Трудоёмкость, ч</th></tr></thead>
+<tbody>
+<tr><td>Т-1</td><td>История решений</td><td>Условия продаж и ручная скидка есть; лицо и время не сохраняются</td><td>Не закрыто</td><td>Отсутствие реквизитов</td><td>Доп. реквизиты заказа и регистр истории</td><td>6</td></tr>
+<tr><td>Т-2</td><td>Запрет несогласованной скидки</td><td>Предельная скидка контролируется, согласованность не различается</td><td>Частично</td><td>Отсутствие алгоритма</td><td>Обработчик «Перед записью»</td><td>4</td></tr>
+<tr><td>Т-3</td><td>Заявка в системе</td><td>Механизм уведомлений есть; настройка вне границ</td><td>Частично</td><td>Ограничение интерфейса</td><td>Команда формы</td><td>3</td></tr>
+<tr><td>Т-4</td><td>Просрочка</td><td>Штатного контроля срока не обнаружено</td><td>Не закрыто</td><td>Отсутствие алгоритма</td><td>Функция проверки срока</td><td>3</td></tr>
+<tr><td>Т-5</td><td>Простота работы</td><td>Организационное ограничение</td><td>—</td><td>—</td><td>Учитывается при проектировании</td><td>—</td></tr>
+</tbody>
+</table>
+<p><b>Итого трудоёмкость:</b> 16 часов.</p>
+
+<h2>4. Модель To-Be (артефакт 5)</h2>
+<h3>Изменения</h3>
+<table>
+<thead><tr><th>Элемент To-Be</th><th>Элемент As-Is</th><th>Характер</th><th>Требование</th><th>Точка встраивания</th></tr></thead>
+<tbody>
+<tr><td>Задача «Отправить заявку на согласование»</td><td>Задача «Направить запрос в мессенджер»</td><td>изменён</td><td>Т-3</td><td>Команда формы</td></tr>
+<tr><td>Шлюз «Скидка превышает предел?»</td><td>Отсутствует</td><td>добавлен</td><td>Т-2</td><td>Обработчик «Перед записью»</td></tr>
+<tr><td>Задача «Рассмотреть заявку»</td><td>Задача «Рассмотреть запрос»</td><td>изменён</td><td>Т-1</td><td>Форма регистра истории</td></tr>
+<tr><td>Признак «Просрочена»</td><td>Отсутствует</td><td>добавлен</td><td>Т-4</td><td>Функция проверки срока</td></tr>
+<tr><td>Ветвь «Применить скидку самостоятельно»</td><td>Присутствует</td><td>удалён</td><td>Т-2</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h3>Ожидаемый результат</h3>
+<p>Все шаги выполняются в системе; сведения о решениях сохраняются; несогласованная скидка не применяется; просроченные заявки выделяются. Число шагов вне системы сокращается с трёх до нуля.</p>
+
+<h2>5. User Stories и ТЗ (артефакт 6)</h2>
+<blockquote>
+<p><b>US-1. История согласования.</b><br>
+Как коммерческий директор, я хочу видеть, кто, когда и какую скидку согласовал, чтобы восстановить историю решений.<br>
+Требование: Т-1. Критерии: AC-1.1 (запись содержит лицо, дату, величину); AC-1.2 (история отображается в хронологическом порядке); AC-1.3 (при отсутствии согласования отображается соответствующая запись).</p>
+<p><b>US-2. Запрет несогласованной скидки.</b><br>
+Как коммерческий директор, я хочу, чтобы система не позволяла применить скидку сверх предела без согласования, чтобы исключить потерю маржи.<br>
+Требование: Т-2. Критерии: AC-2.1 (запись отменяется с сообщением); AC-2.2 (после согласования запись выполняется); AC-2.3 (в пределах предела согласование не требуется).</p>
+<p><b>US-3. Заявка из формы заказа.</b><br>
+Как менеджер, я хочу отправить заявку из формы заказа, чтобы не тратить время на переписку.<br>
+Требование: Т-3. Критерии: AC-3.1 (статус меняется на «На согласовании»); AC-3.2 (при скидке в пределах предела команда недоступна).</p>
+<p><b>US-4. Просроченная заявка.</b><br>
+Как коммерческий директор, я хочу видеть просроченные заявки, чтобы не допускать бесконечного ожидания.<br>
+Требование: Т-4. Критерий: AC-4.1 (заявка старше суток в статусе «На согласовании» отображается как просроченная).</p>
+<p><b>Нефункциональные требования:</b> доработка только расширением; не более трёх действий менеджера; время отклика не более двух секунд.</p>
+</blockquote>
+
+<h2>6. Схема объектов расширения (артефакт 7)</h2>
+<h3>Собственные объекты</h3>
+<table>
+<thead><tr><th>Объект</th><th>Тип</th><th>Состав</th><th>Требование</th></tr></thead>
+<tbody>
+<tr><td><code>Расш_ИсторияСогласованияСкидок</code></td><td>Регистр сведений (независимый)</td><td>Измерения: <code>ЗаказКлиента</code>, <code>Дата</code>. Ресурсы: <code>Статус</code>, <code>Согласовал</code>, <code>ВеличинаСкидки</code>, <code>Комментарий</code></td><td>Т-1</td></tr>
+<tr><td><code>Расш_СтатусыСогласования</code></td><td>Перечисление</td><td><code>НаСогласовании</code>, <code>Согласовано</code>, <code>Отклонено</code>, <code>Просрочено</code></td><td>Т-1, Т-4</td></tr>
+</tbody>
+</table>
+
+<h3>Заимствованные объекты</h3>
+<table>
+<thead><tr><th>Объект</th><th>Реквизит</th><th>Тип</th><th>Требование</th></tr></thead>
+<tbody>
+<tr><td>Документ «Заказ клиента»</td><td><code>Расш_СтатусСогласованияСкидки</code></td><td>ПеречислениеСсылка</td><td>Т-2</td></tr>
+<tr><td>Документ «Заказ клиента»</td><td><code>Расш_СогласованнаяСкидка</code></td><td>Число (5.2)</td><td>Т-1</td></tr>
+<tr><td>Документ «Заказ клиента»</td><td><code>Расш_СогласовалСкидку</code></td><td>СправочникСсылка.Пользователи</td><td>Т-1</td></tr>
+</tbody>
+</table>
+
+<h3>Точки встраивания</h3>
+<table>
+<thead><tr><th>Объект-источник</th><th>Событие</th><th>Обработчик</th><th>Требование</th></tr></thead>
+<tbody>
+<tr><td>Документ «Заказ клиента»</td><td>Перед записью</td><td>Контроль предельной скидки</td><td>Т-2</td></tr>
+<tr><td>Документ «Заказ клиента»</td><td>При записи</td><td>Фиксация истории</td><td>Т-1</td></tr>
+<tr><td>Форма документа «Заказ клиента»</td><td>Команда</td><td>Отправка заявки</td><td>Т-3</td></tr>
+<tr><td>Общий модуль</td><td>Функция</td><td>Проверка срока</td><td>Т-4</td></tr>
+</tbody>
+</table>
+
+<h2>7. Вывод раздела</h2>
+<p>Сформирован полный комплект проектных артефактов: требования прослеживаются до реплик интервью, каждое требование сопоставлено с возможностью типовой конфигурации, состав расширения определён до начала разработки. Переход к реализации описан в файле <code>02_От_кода_к_эффекту</code>.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакт 8. Расширение конфигурации и дерево объектов</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media screen{.page{padding:12mm 14mm}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Артефакт 8. Расширение конфигурации и дерево объектов</h1>
+<p class="meta">Спринт 3. Реализация · Роль: разработчик 1С<br>
+Вес в итоговой оценке: 10 % · Срок представления: неделя 9</p>
+<hr>
+
+<h2>1. Назначение артефакта</h2>
+<p>Артефакт подтверждает, что доработка выполнена средствами механизма расширений, а типовая конфигурация не изменена. Представляются: файл расширения (<code>.cfe</code>), дерево объектов расширения и сведения о подключении к информационной базе.</p>
+<p>Артефакт выполняет две функции:</p>
+<ol>
+<li>Доказывает соблюдение главного технического ограничения проекта.</li>
+<li>Фиксирует фактический состав расширения для сопоставления со схемой объектов (артефакт 7).</li>
+</ol>
+
+<h2>2. Теоретические сведения</h2>
+<h3>2.1. Расширение как способ доработки</h3>
+<p>Расширение — самостоятельная конфигурация, подключаемая к типовой. Оно содержит собственные объекты метаданных и заимствованные объекты типовой, которые допускается дополнять. Типовая конфигурация при этом остаётся неизменной и сохраняет возможность обновления.</p>
+
+<h3>2.2. Порядок создания расширения в среде 1С:EDT</h3>
+<ol>
+<li>Создать проект расширения: <code>Файл → Создать → Проект → 1С:Предприятие → Расширение конфигурации</code>.</li>
+<li>Указать наименование проекта и конфигурацию-владельца (базовую).</li>
+<li>Дождаться загрузки метаданных базовой конфигурации.</li>
+<li>Заимствовать необходимые объекты: контекстное меню базовой конфигурации → <code>Заимствовать объект</code>.</li>
+<li>Добавить собственные объекты: контекстное меню расширения → <code>Создать объект</code>.</li>
+<li>Добавить дополнительные реквизиты заимствованных объектов.</li>
+<li>Создать формы, команды и подписки на события.</li>
+<li>Выполнить сборку и подключить расширение к информационной базе.</li>
+</ol>
+
+<h3>2.3. Порядок создания расширения в Конфигураторе</h3>
+<ol>
+<li><code>Конфигурация → Расширения конфигурации → Добавить</code>.</li>
+<li>Указать имя и назначение расширения.</li>
+<li>Открыть расширение и добавить объекты: собственные либо заимствованные.</li>
+<li>Сохранить расширение и подключить его к базе.</li>
+<li>Выгрузить расширение в файл <code>.cfe</code>.</li>
+</ol>
+
+<h3>2.4. Подтверждение неизменности типовой конфигурации</h3>
+<p>Неизменность типовой конфигурации подтверждается одним из способов:</p>
+<ul>
+<li>скриншотом состояния поддержки типовой конфигурации (объекты на поддержке, изменения отсутствуют);</li>
+<li>скриншотом списка расширений с указанием статуса «Активно»;</li>
+<li>сравнением контрольной суммы либо перечня объектов типовой конфигурации до и после доработки.</li>
+</ul>
+
+<h2>3. Порядок выполнения</h2>
+<ol>
+<li><b>Создать проект расширения</b> согласно п. 2.2 либо п. 2.3.</li>
+<li><b>Реализовать состав объектов</b> согласно схеме (артефакт 7): собственные объекты, дополнительные реквизиты, формы, команды, подписки.</li>
+<li><b>Проверить работоспособность</b> в информационной базе: открыть формы, выполнить команды, записать документы.</li>
+<li><b>Устранить замечания</b> по результатам проверки.</li>
+<li><b>Выгрузить расширение</b> в файл <code>.cfe</code>.</li>
+<li><b>Сделать скриншоты:</b> дерево объектов расширения, список подключённых расширений, состояние поддержки типовой конфигурации.</li>
+<li><b>Составить перечень фактических объектов</b> и сопоставить его со схемой (артефакт 7); расхождения объяснить.</li>
+</ol>
+
+<h2>4. Шаблон сопроводительной записки</h2>
+<pre>СВЕДЕНИЯ О РАСШИРЕНИИ
+
+Наименование расширения: ______________________________
+Конфигурация-владелец: 1С:Управление нашей фирмой, ред. ___
+Версия платформы: ____________________________________
+Способ подключения: __________________________________
+
+СОСТАВ ОБЪЕКТОВ
+1. Собственные объекты: ______________________________
+2. Заимствованные объекты с доп. реквизитами: _________
+3. Формы: ____________________________________________
+4. Команды: __________________________________________
+5. Подписки на события: ______________________________
+
+РАСХОЖДЕНИЯ СО СХЕМОЙ (артефакт 7)
+Объект: ____________  Причина расхождения: ___________
+
+ПОДТВЕРЖДЕНИЕ НЕИЗМЕННОСТИ ТИПОВОЙ
+Способ подтверждения: ________________________________
+Скриншоты: ___________________________________________</pre>
+
+<h2>5. Пример (фрагмент)</h2>
+<blockquote>
+<p><b>Наименование расширения:</b> <code>Расш_СогласованиеСкидок</code>.</p>
+<p><b>Конфигурация-владелец:</b> 1С:Управление нашей фирмой, ред. 3.0.</p>
+<p><b>Состав объектов:</b></p>
+<ol>
+<li>Собственные: регистр сведений <code>Расш_ИсторияСогласованияСкидок</code>, перечисление <code>Расш_СтатусыСогласования</code>.</li>
+<li>Заимствованные: документ «Заказ клиента» с реквизитами <code>Расш_СтатусСогласованияСкидки</code>, <code>Расш_СогласованнаяСкидка</code>, <code>Расш_СогласовалСкидку</code>.</li>
+<li>Формы: расширение формы документа «Заказ клиента».</li>
+<li>Команды: <code>Расш_ОтправитьНаСогласование</code>.</li>
+<li>Подписки: «Перед записью» и «При записи» документа «Заказ клиента».</li>
+</ol>
+<p><b>Подтверждение неизменности:</b> скриншот состояния поддержки — все объекты типовой конфигурации находятся на поддержке, изменения отсутствуют; скриншот списка расширений — расширение активно.</p>
+</blockquote>
+
+<h2>6. Критерии приёмки</h2>
+<ul>
+<li>Доработка выполнена средствами расширения; типовая конфигурация не изменена.</li>
+<li>Представлен файл расширения <code>.cfe</code>.</li>
+<li>Представлен скриншот дерева объектов расширения.</li>
+<li>Представлен скриншот списка подключённых расширений.</li>
+<li>Представлено подтверждение неизменности типовой конфигурации.</li>
+<li>Состав объектов соответствует схеме (артефакт 7) либо расхождения объяснены.</li>
+<li>Расширение работоспособно: формы открываются, команды выполняются, документы записываются.</li>
+<li>Указаны версии платформы и конфигурации.</li>
+</ul>
+
+<h2>7. Типичные ошибки</h2>
+<table>
+<thead><tr><th>Ошибка</th><th>Последствие</th><th>Способ устранения</th></tr></thead>
+<tbody>
+<tr><td>Доработка выполнена изменением типовой конфигурации</td><td>Нарушение главного ограничения, незачёт</td><td>Перенести изменения в расширение</td></tr>
+<tr><td>Расширение не выгружено в <code>.cfe</code></td><td>Невозможно проверить результат</td><td>Выполнить выгрузку</td></tr>
+<tr><td>Состав объектов расходится со схемой без объяснения</td><td>Нарушена прослеживаемость</td><td>Объяснить расхождения либо привести в соответствие</td></tr>
+<tr><td>Отсутствует подтверждение неизменности типовой</td><td>Невозможно установить способ доработки</td><td>Приложить скриншот состояния поддержки</td></tr>
+<tr><td>Расширение подключено, но неработоспособно</td><td>Доработка не завершена</td><td>Проверить в базе до представления</td></tr>
+<tr><td>Не указаны версии платформы и конфигурации</td><td>Невозможно воспроизвести результат</td><td>Указать в сопроводительной записке</td></tr>
+</tbody>
+</table>
+
+<h2>8. Связь со следующим артефактом</h2>
+<p>Фактический состав расширения определяет перечень модулей и процедур, включаемых в листинги (артефакт 9). Работоспособность расширения демонстрируется в скринкасте (артефакт 10).</p>
+</div>
+</body>
+</html>

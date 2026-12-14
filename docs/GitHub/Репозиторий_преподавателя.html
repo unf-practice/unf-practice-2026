@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репозиторий преподавателя</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+@media screen{.page{padding:12mm 14mm}}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+<style>
+a{color:#1f4e79;text-decoration:none;border-bottom:1px solid #c9d6e3}
+a:hover{border-bottom-color:#1f4e79}
+.page > .meta:first-child{text-align:right;margin:0 0 14px;font-size:10pt}
+.toc{background:#f7f9fb;border:1px solid #d7e2ec;border-left:4px solid #1f4e79;padding:10px 14px;margin:0 0 18px;font-size:10.5pt;line-height:1.4}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0;text-align:left}
+.toc a{border-bottom:0}
+.toc p{margin:0 0 4px;font-weight:bold}
+.index-list li{margin:0 0 6px;text-align:left}
+.index-list a{font-weight:bold}
+.index-list .desc{color:#555;font-size:10.5pt}
+th,td{overflow-wrap:break-word;word-break:normal}
+@media print{a{color:#000;border-bottom:0}.toc{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<p class="meta"><a href="index.html">Оглавление GitHub</a> · <a href="../index.html">Общее оглавление</a></p>
+<h1 id="_1">Репозиторий преподавателя</h1>
+<p class="meta">Состав комплекта, первичная настройка, приём сдач</p>
+<hr>
+<div class="toc">
+<ul>
+<li><a href="#_2">Состав</a></li>
+<li><a href="#_3">Первичная настройка</a></li>
+<li><a href="#_4">Регистрация студентов</a></li>
+<li><a href="#_5">Выдача репозитория студенту</a></li>
+<li><a href="#_6">Приём сдачи</a></li>
+<li><a href="#_7">Сбор и проверка</a></li>
+<li><a href="#_8">Архив</a></li>
+<li><a href="#_9">Что не делать</a></li>
+</ul>
+</div>
+
+<p>Комплект для организации практики и проверки индивидуальных проектов через публичные репозитории GitHub.</p>
+<h2 id="_2">Состав</h2>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_Задание/</code></td>
+<td>программа практики, Приложение А, обзор комплекта</td>
+</tr>
+<tr>
+<td><code>01_Организация/</code></td>
+<td>схема организации GitHub: репозитории, права, защита ветки и тегов, приём сдач</td>
+</tr>
+<tr>
+<td><code>02_Инструкции/</code></td>
+<td>индекс инструкций для студента и преподавателя, порядок обновления шаблона</td>
+</tr>
+<tr>
+<td><code>03_Проверка/</code></td>
+<td>рубрика оценивания и чек-лист среза</td>
+</tr>
+<tr>
+<td><code>04_Внедрение/</code></td>
+<td>полный сценарий развёртывания: организация, шаблон, репозиторий преподавателя, пилот</td>
+</tr>
+<tr>
+<td><code>scripts/validate.py</code></td>
+<td>проверка структуры и содержания репозитория</td>
+</tr>
+<tr>
+<td><code>scripts/check_history.py</code></td>
+<td>проверка аннотированного тега и истории коммитов</td>
+</tr>
+<tr>
+<td><code>scripts/collect.py</code></td>
+<td>сбор сдач по <code>submissions.csv</code>, клонирование зеркал, запуск проверок и отчёт</td>
+</tr>
+<tr>
+<td><code>.github/ISSUE_TEMPLATE/</code></td>
+<td>шаблон issue «Сдача спринта»</td>
+</tr>
+<tr>
+<td><code>students.example.csv</code></td>
+<td>шаблон ростера; рабочий <code>students.csv</code> хранится локально</td>
+</tr>
+<tr>
+<td><code>submissions.example.csv</code></td>
+<td>шаблон журнала сдач; рабочий <code>submissions.csv</code> хранится локально</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>HTML-методичка для GitHub Pages</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">Первичная настройка</h2>
+<p>Полный сценарий с командами, проверками и критериями приёмки пилота — <code>04_Внедрение/README.md</code>. Ниже — краткая последовательность.</p>
+<ol>
+<li>Создайте организацию GitHub и команды <code>teachers</code> и <code>students-2026</code> (подробно — <code>01_Организация/README.md</code>).</li>
+<li>Создайте репозиторий <code>unf-practice-template</code> из папки <code>GitHub_шаблон</code>, включите <strong>Settings → Template repository</strong>.</li>
+<li>Создайте этот репозиторий (<code>unf-practice-2026</code>), скопируйте в <code>00_Задание</code> программу и Приложение А.</li>
+<li>Скопируйте HTML-комплект в <code>docs/</code> и включите <strong>Settings → Pages → branch <code>main</code>, folder <code>/docs</code></strong>.</li>
+<li>Создайте метки: <code>сдача</code>, <code>sprint-1</code>…<code>sprint-4</code>, <code>принято</code>, <code>доработка</code>, <code>вопрос</code>.</li>
+<li>Создайте милестоуны по спринтам.</li>
+<li>Настройте защиту ветки <code>main</code> и тегов <code>sprint-*</code> (см. <code>01_Организация/README.md</code>, раздел 5).</li>
+</ol>
+<h2 id="_4">Регистрация студентов</h2>
+<p>Скопируйте <code>students.example.csv</code> в <code>students.csv</code> (файл исключён из git) и заполните:</p>
+<pre><code>student,group,repo
+Иванов Иван,ИБ-01,https://github.com/ivanov/unf-practice-2026-ivanov-ib01
+</code></pre>
+<h2 id="_5">Выдача репозитория студенту</h2>
+<p>Личный аккаунт (рекомендуется): студент открывает <code>unf-practice-template</code>, нажимает <strong>Use this template → Create a new repository</strong>, указывает имя <code>unf-practice-2026-&lt;фамилия&gt;-&lt;группа&gt;</code> и видимость <strong>Public</strong>.</p>
+<p>Репозиторий в организации: преподаватель создаёт репозиторий из шаблона и выдаёт студенту роль <strong>Admin</strong> или <strong>Maintain</strong>, сохраняя за собой <strong>Admin</strong>.</p>
+<h2 id="_6">Приём сдачи</h2>
+<ol>
+<li>Студент открывает issue по шаблону «Сдача спринта».</li>
+<li>Проверьте, что issue заполнено: репозиторий, спринт, тег, полный SHA.</li>
+<li>Перенесите строку в <code>submissions.csv</code> (шаблон — <code>submissions.example.csv</code>); время берётся из issue.</li>
+<li>Проверьте срез: <code>python scripts/collect.py --report report.md</code>.</li>
+<li>Замечания — в issue; оценку — в ведомость, не в issue.</li>
+</ol>
+<h2 id="_7">Сбор и проверка</h2>
+<pre><code class="language-bash">python scripts/collect.py --submissions submissions.csv --report report.md
+</code></pre>
+<p>Скрипт клонирует зеркала в <code>.collect/cache</code>, проверяет тег и SHA, запускает <code>validate.py</code> и <code>check_history.py</code> на срезе и формирует <code>report.md</code>.</p>
+<p>Проверка одной сдачи вручную:</p>
+<pre><code class="language-bash">python scripts/validate.py --root &lt;путь-к-репозиторию&gt; --sprint 2
+python scripts/check_history.py --repo &lt;путь-к-репозиторию&gt; --tag sprint-2 --sprint 2
+</code></pre>
+<p>Автоматическая проверка в Actions студенческого репозитория носит рекомендательный характер и не заменяет содержательную проверку преподавателем. Отключение Actions студентом не влияет на оценку: преподаватель запускает те же скрипты у себя.</p>
+<h2 id="_8">Архив</h2>
+<p>В конце контрольной точки сохраните <code>.collect/cache</code> или выполните:</p>
+<pre><code class="language-bash">git clone --mirror &lt;repo&gt; archive/&lt;name&gt;.git
+</code></pre>
+<h2 id="_9">Что не делать</h2>
+<ul>
+<li>Не выставляйте оценки в публичных issue.</li>
+<li>Не полагайтесь на даты коммитов: срок фиксируется по времени issue.</li>
+<li>Не проверяйте <code>HEAD</code>: только тег и SHA из заявки.</li>
+</ul>
+<hr>
+<p class="meta">Источник: <code>GitHub_преподаватель/README.md</code></p>
+</div>
+</body>
+</html>

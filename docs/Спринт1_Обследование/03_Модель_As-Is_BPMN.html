@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакт 3. Модель процесса As-Is (BPMN 2.0)</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+@media screen{.page{padding:12mm 14mm}}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Артефакт 3. Модель процесса As-Is (BPMN 2.0)</h1>
+<p class="meta">Спринт 1. Обследование · Роль: бизнес-аналитик<br>
+Вес в итоговой оценке: 7 % · Срок представления: неделя 4 (контрольная точка 1)</p>
+<hr>
+
+<h2>1. Назначение артефакта</h2>
+<p>Модель As-Is фиксирует текущее состояние процесса и служит доказательством существования проблемы. Модель строится исключительно на основании сведений, полученных в ходе интервью (артефакт 2), и не должна содержать элементов, которых заказчик не упоминал.</p>
+<p>Модель выполняет три функции:</p>
+<ol>
+<li>Делает проблему видимой: на схеме отмечаются операции, выполняемые вне информационной системы, и точки задержек.</li>
+<li>Служит основой для сопоставления с возможностями типовой конфигурации.</li>
+<li>Обосновывает перечень требований к доработке.</li>
+</ol>
+
+<h2>2. Теоретические сведения</h2>
+<p><b>BPMN 2.0</b> (Business Process Model and Notation) — стандарт графического моделирования бизнес-процессов, поддерживаемый Object Management Group. Стандарт обеспечивает однозначное толкование схемы различными специалистами.</p>
+
+<h3>2.1. Основные элементы нотации</h3>
+<table>
+<thead><tr><th>Элемент</th><th>Обозначение</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td>Пул (Pool)</td><td>Прямоугольник с именем</td><td>Границы процесса; в учебной модели — один пул</td></tr>
+<tr><td>Дорожка (Lane)</td><td>Полоса внутри пула</td><td>Исполнитель или роль</td></tr>
+<tr><td>Начальное событие</td><td>Круг с тонкой границей</td><td>Событие, инициирующее процесс</td></tr>
+<tr><td>Конечное событие</td><td>Круг с толстой границей</td><td>Завершение процесса</td></tr>
+<tr><td>Задача (Task)</td><td>Прямоугольник со скруглёнными углами</td><td>Действие исполнителя</td></tr>
+<tr><td>Пользовательская задача</td><td>Задача с символом человека</td><td>Действие, выполняемое в информационной системе</td></tr>
+<tr><td>Шлюз (Gateway)</td><td>Ромб</td><td>Ветвление или слияние потоков</td></tr>
+<tr><td>Исключающий шлюз (XOR)</td><td>Ромб с крестом</td><td>Выбор одного из взаимоисключающих вариантов</td></tr>
+<tr><td>Параллельный шлюз (AND)</td><td>Ромб с плюсом</td><td>Одновременное выполнение ветвей</td></tr>
+<tr><td>Поток управления</td><td>Сплошная стрелка</td><td>Последовательность выполнения</td></tr>
+<tr><td>Поток сообщений</td><td>Пунктирная стрелка</td><td>Обмен между участниками</td></tr>
+<tr><td>Аннотация</td><td>Скобка с текстом</td><td>Пояснение к элементу</td></tr>
+</tbody>
+</table>
+
+<h3>2.2. Правила построения корректной модели</h3>
+<ol>
+<li>Процесс имеет ровно одно начальное событие.</li>
+<li>Каждая ветвь завершается конечным событием.</li>
+<li>Задачи формулируются глаголом в неопределённой форме: «Согласовать скидку», а не «Согласование скидки».</li>
+<li>Шлюз всегда имеет условие ветвления, указанное в аннотации или в имени потока.</li>
+<li>Дорожки соответствуют ролям, а не подразделениям.</li>
+<li>Схема читается слева направо и сверху вниз.</li>
+</ol>
+
+<h3>2.3. Отличие As-Is от To-Be</h3>
+<p>Модель As-Is отражает фактическое состояние процесса, включая ручные операции, обходные пути и задержки. Модель To-Be отражает целевое состояние после доработки. Смешение состояний в одной схеме не допускается: в этом случае невозможно определить, что именно изменено.</p>
+
+<h2>3. Порядок выполнения</h2>
+<ol>
+<li><b>Выделить роли.</b> На основании лога интервью составить перечень исполнителей. Каждая роль — отдельная дорожка.</li>
+<li><b>Определить границы.</b> Зафиксировать начальное и конечное события в соответствии с уставом.</li>
+<li><b>Составить перечень шагов.</b> Выписать последовательность действий каждого исполнителя.</li>
+<li><b>Отметить точки ветвления.</b> Указать условия, при которых процесс разветвляется (например, «скидка в пределах лимита» / «скидка выше лимита»).</li>
+<li><b>Отметить информационную систему.</b> Для каждого шага указать, выполняется он в системе или вне её.</li>
+<li><b>Построить схему.</b> Использовать специализированный редактор: draw.io, Camunda Modeler, Bizagi Modeler, Storm BPMN. Схема сохраняется в формате <code>.bpmn</code> и в виде изображения <code>.png</code>.</li>
+<li><b>Составить таблицу шагов.</b> Для каждого шага указать исполнителя, вход, выход, используемую систему, длительность и выявленную проблему.</li>
+<li><b>Проверить схему на соответствие логу.</b> Каждый элемент схемы должен опираться на реплику заказчика. Элементы, не подтверждённые интервью, удаляются.</li>
+</ol>
+
+<h2>4. Шаблон таблицы шагов</h2>
+<table>
+<thead><tr><th>№</th><th>Шаг</th><th>Дорожка (роль)</th><th>Вход</th><th>Выход</th><th>Система</th><th>Длительность</th><th>Проблема</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>5. Пример</h2>
+<h3>5.1. Перечень дорожек</h3>
+<ul>
+<li>Клиент.</li>
+<li>Менеджер по продажам.</li>
+<li>Коммерческий директор.</li>
+<li>Финансовый директор.</li>
+</ul>
+
+<h3>5.2. Последовательность процесса (описание схемы)</h3>
+<ol>
+<li><b>Начальное событие:</b> клиент обратился с запросом на поставку.</li>
+<li><b>Менеджер:</b> сформировать заказ клиента в информационной системе.</li>
+<li><b>Менеджер:</b> определить размер запрашиваемой скидки.</li>
+<li><b>Шлюз XOR:</b> скидка в пределах лимита? Да — перейти к шагу 9; нет — перейти к шагу 5.</li>
+<li><b>Менеджер:</b> направить запрос на согласование в мессенджер (вне системы).</li>
+<li><b>Коммерческий директор:</b> рассмотреть запрос.</li>
+<li><b>Шлюз XOR:</b> решение принято в течение рабочего дня? Да — перейти к шагу 9; нет — перейти к шагу 8.</li>
+<li><b>Менеджер:</b> применить скидку самостоятельно либо сообщить клиенту об отказе (обходной путь, вне системы).</li>
+<li><b>Менеджер:</b> зафиксировать скидку в заказе клиента.</li>
+<li><b>Конечное событие:</b> заказ передан в исполнение.</li>
+</ol>
+
+<h3>5.3. Таблица шагов (фрагмент)</h3>
+<table>
+<thead><tr><th>№</th><th>Шаг</th><th>Дорожка</th><th>Вход</th><th>Выход</th><th>Система</th><th>Длительность</th><th>Проблема</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Сформировать заказ клиента</td><td>Менеджер</td><td>Запрос клиента</td><td>Черновик заказа</td><td>1С:УНФ</td><td>10 мин</td><td>—</td></tr>
+<tr><td>5</td><td>Направить запрос на согласование</td><td>Менеджер</td><td>Черновик заказа</td><td>Сообщение в мессенджере</td><td>Мессенджер</td><td>3 мин</td><td>Запрос теряется в переписке</td></tr>
+<tr><td>6</td><td>Рассмотреть запрос</td><td>Коммерческий директор</td><td>Сообщение</td><td>Решение</td><td>—</td><td>от 1 ч до 2 дней</td><td>Задержка при отсутствии лица</td></tr>
+<tr><td>8</td><td>Применить скидку самостоятельно</td><td>Менеджер</td><td>Отсутствие ответа</td><td>Заказ с изменённой ценой</td><td>1С:УНФ</td><td>5 мин</td><td>Нарушение регламента, потеря маржи</td></tr>
+<tr><td>9</td><td>Зафиксировать скидку</td><td>Менеджер</td><td>Решение</td><td>Заказ с основанием скидки</td><td>1С:УНФ</td><td>2 мин</td><td>Основание не сохраняется</td></tr>
+</tbody>
+</table>
+
+<h3>5.4. Выводы по модели</h3>
+<p>Из десяти шагов три выполняются вне информационной системы. Два шага (5 и 8) являются источниками потерь: первый — задержка, второй — нарушение регламента. Шаг 9 не обеспечивает сохранение основания скидки, вследствие чего история решений невосстановима.</p>
+
+<h2>6. Критерии приёмки</h2>
+<ul>
+<li>Схема выполнена в нотации BPMN 2.0 с использованием корректных элементов.</li>
+<li>Процесс содержит одно начальное и не менее одного конечного события.</li>
+<li>Дорожки соответствуют ролям, выделенным в интервью.</li>
+<li>Каждый шлюз снабжён условием ветвления.</li>
+<li>Задачи сформулированы глаголами в неопределённой форме.</li>
+<li>Для каждого шага указано, выполняется он в системе или вне её.</li>
+<li>Составлена таблица шагов с длительностью и выявленной проблемой.</li>
+<li>Схема представлена в формате <code>.bpmn</code> и <code>.png</code>.</li>
+<li>Каждый элемент схемы прослеживается до реплики в логе интервью.</li>
+<li>Сформулированы выводы о точках потерь.</li>
+</ul>
+
+<h2>7. Типичные ошибки</h2>
+<table>
+<thead><tr><th>Ошибка</th><th>Последствие</th><th>Способ устранения</th></tr></thead>
+<tbody>
+<tr><td>Смешение состояний As-Is и To-Be</td><td>Невозможно определить состав изменений</td><td>Вынести целевые элементы в отдельную модель</td></tr>
+<tr><td>Дорожки соответствуют подразделениям</td><td>Модель теряет исполнителей</td><td>Заменить на роли</td></tr>
+<tr><td>Отсутствие условий на шлюзах</td><td>Схема допускает неоднозначное толкование</td><td>Указать условие для каждой ветви</td></tr>
+<tr><td>Задачи сформулированы существительными</td><td>Нарушение нотации</td><td>Использовать глагол в неопределённой форме</td></tr>
+<tr><td>Схема содержит элементы, не упомянутые в интервью</td><td>Модель не подтверждена заказчиком</td><td>Удалить либо подтвердить репликой</td></tr>
+<tr><td>Отсутствует таблица шагов</td><td>Невозможно сопоставить шаги с объектами системы</td><td>Составить таблицу по шаблону</td></tr>
+<tr><td>Не отмечены шаги вне системы</td><td>Проблема не визуализирована</td><td>Ввести аннотацию «вне системы»</td></tr>
+</tbody>
+</table>
+
+<h2>8. Связь со следующим артефактом</h2>
+<p>Таблица шагов модели As-Is служит входными данными для матрицы gap-анализа (артефакт 4): каждый шаг сопоставляется с объектами типовой конфигурации, а выявленные расхождения образуют перечень разрывов.</p>
+</div>
+</body>
+</html>

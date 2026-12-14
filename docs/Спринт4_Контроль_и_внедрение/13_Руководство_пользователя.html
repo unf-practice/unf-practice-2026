@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакт 13. Руководство пользователя</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media screen{.page{padding:12mm 14mm}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Артефакт 13. Руководство пользователя</h1>
+<p class="meta">Спринт 4. Контроль и внедрение · Роль: руководитель проекта<br>
+Вес в итоговой оценке: 5 % · Срок представления: неделя 15</p>
+<hr>
+
+<h2>1. Назначение артефакта</h2>
+<p>Руководство пользователя описывает порядок работы с доработанным решением для конечного пользователя, не обладающего техническими знаниями. Документ составляется на основе работающего прототипа и содержит пошаговые инструкции со скриншотами.</p>
+<p>Артефакт выполняет две функции:</p>
+<ol>
+<li>Подтверждает, что решение пригодно к эксплуатации без участия разработчика.</li>
+<li>Фиксирует ограничения и порядок действий в нештатных ситуациях.</li>
+</ol>
+
+<h2>2. Требования к документу</h2>
+<table>
+<thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Объём</td><td>3–5 страниц</td></tr>
+<tr><td>Оформление</td><td>согласно стандарту (Приложение к программе практики)</td></tr>
+<tr><td>Адресат</td><td>конечный пользователь: менеджер, согласующее лицо, руководитель</td></tr>
+<tr><td>Иллюстрации</td><td>скриншоты с подписями, не менее одного на раздел</td></tr>
+<tr><td>Терминология</td><td>язык пользователя, без технических терминов</td></tr>
+</tbody>
+</table>
+<p>Документ не содержит сведений о внутреннем устройстве решения: наименований объектов метаданных, модулей и обработчиков.</p>
+
+<h2>3. Структура руководства</h2>
+<ol>
+<li><b>Назначение и область применения.</b> Для чего предназначено решение, какие задачи закрывает.</li>
+<li><b>Требования к условиям работы.</b> Роли пользователей, необходимые права, версия конфигурации.</li>
+<li><b>Подготовка к работе.</b> Порядок входа, открытия раздела, проверки доступности функций.</li>
+<li><b>Основные операции.</b> Пошаговые инструкции по каждой пользовательской операции.</li>
+<li><b>Нештатные ситуации.</b> Что делать при возникновении сообщений системы, ошибок, просроченных заявок.</li>
+<li><b>Ограничения решения.</b> Что решение не выполняет.</li>
+<li><b>Часто задаваемые вопросы.</b> 3–5 вопросов с ответами.</li>
+</ol>
+
+<h2>4. Порядок выполнения</h2>
+<ol>
+<li><b>Определить перечень операций</b> на основании сценариев из артефактов 10 и 11.</li>
+<li><b>Описать каждую операцию</b> по схеме: цель — предусловие — шаги — результат — возможные сообщения.</li>
+<li><b>Выполнить операции в системе</b> и сделать скриншоты.</li>
+<li><b>Оформить скриншоты:</b> выделить значимые элементы, снабдить подписями.</li>
+<li><b>Описать нештатные ситуации</b> на основании негативных тест-кейсов.</li>
+<li><b>Перечислить ограничения</b> на основании протокола UAT (артефакт 12).</li>
+<li><b>Проверить документ</b> на понятность: передать лицу, не знакомому с проектом, и учесть замечания.</li>
+</ol>
+
+<h2>5. Шаблон описания операции</h2>
+<pre>N. Наименование операции
+
+Назначение: ___________________________________________
+Кому доступно: ________________________________________
+Когда выполняется: ____________________________________
+
+Порядок выполнения:
+  1. __________________________________________________
+  2. __________________________________________________
+  3. __________________________________________________
+
+Результат: ____________________________________________
+
+Возможные сообщения:
+  - «__________________» — означает ____________________;
+    действие: __________________________________________</pre>
+
+<h2>6. Пример (фрагмент)</h2>
+<blockquote>
+<p><b>3. Отправка заявки на согласование скидки</b></p>
+<p><b>Назначение:</b> передать заявку на согласование, если запрашиваемая скидка превышает установленный предел.</p>
+<p><b>Кому доступно:</b> менеджер по продажам.</p>
+<p><b>Когда выполняется:</b> при оформлении заказа клиента, если скидка превышает предел.</p>
+<p><b>Порядок выполнения:</b></p>
+<ol>
+<li>Открыть раздел «Продажи» → «Заказы клиентов».</li>
+<li>Открыть заказ клиента либо создать новый.</li>
+<li>Указать скидку в поле «Скидка».</li>
+<li>Нажать команду «Отправить на согласование».</li>
+</ol>
+<p><b>Результат:</b> заказ переходит в статус «На согласовании»; согласующее лицо видит заявку в списке.</p>
+<p><b>Возможные сообщения:</b></p>
+<ul>
+<li>«Скидка не превышает предельную, согласование не требуется» — скидка находится в пределах полномочий менеджера; действие: продолжить оформление заказа.</li>
+<li>«Скидка превышает предельную и не согласована» — попытка записать заказ без согласования; действие: отправить заявку на согласование.</li>
+</ul>
+<p><b>Ограничение.</b> Если согласующее лицо отсутствует более суток, заявка отображается как просроченная; автоматическая эскалация не предусмотрена.</p>
+</blockquote>
+
+<h2>7. Критерии приёмки</h2>
+<ul>
+<li>Объём 3–5 страниц.</li>
+<li>Присутствуют все разделы структуры (п. 3).</li>
+<li>Каждая операция описана по схеме «цель — предусловие — шаги — результат — сообщения».</li>
+<li>Не менее одного скриншота на раздел, скриншоты снабжены подписями.</li>
+<li>Отсутствуют технические термины и сведения о внутреннем устройстве.</li>
+<li>Описаны не менее двух нештатных ситуаций.</li>
+<li>Перечислены ограничения решения.</li>
+<li>Документ проверен лицом, не знакомым с проектом.</li>
+</ul>
+
+<h2>8. Типичные ошибки</h2>
+<table>
+<thead><tr><th>Ошибка</th><th>Последствие</th><th>Способ устранения</th></tr></thead>
+<tbody>
+<tr><td>Изложение техническим языком</td><td>Документ непригоден для пользователя</td><td>Переписать в терминах пользователя</td></tr>
+<tr><td>Отсутствие скриншотов</td><td>Инструкция трудно воспринимается</td><td>Добавить иллюстрации с подписями</td></tr>
+<tr><td>Не описаны сообщения системы</td><td>Пользователь не понимает реакцию системы</td><td>Описать типовые сообщения и действия</td></tr>
+<tr><td>Отсутствуют ограничения</td><td>Завышенные ожидания</td><td>Указать, что решение не выполняет</td></tr>
+<tr><td>Документ не проверен на понятность</td><td>Инструкция не выполняет назначения</td><td>Проверить на стороннем лице</td></tr>
+<tr><td>Описаны внутренние объекты</td><td>Нарушение требований</td><td>Удалить технические сведения</td></tr>
+</tbody>
+</table>
+
+<h2>9. Связь со следующим артефактом</h2>
+<p>Ограничения, зафиксированные в руководстве, учитываются при расчёте эффекта (артефакт 14) и в разделе рефлексии (артефакт 15).</p>
+</div>
+</body>
+</html>

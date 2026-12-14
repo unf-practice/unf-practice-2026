@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Организация пространства GitHub</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+@media screen{.page{padding:12mm 14mm}}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+<style>
+a{color:#1f4e79;text-decoration:none;border-bottom:1px solid #c9d6e3}
+a:hover{border-bottom-color:#1f4e79}
+.page > .meta:first-child{text-align:right;margin:0 0 14px;font-size:10pt}
+.toc{background:#f7f9fb;border:1px solid #d7e2ec;border-left:4px solid #1f4e79;padding:10px 14px;margin:0 0 18px;font-size:10.5pt;line-height:1.4}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0;text-align:left}
+.toc a{border-bottom:0}
+.toc p{margin:0 0 4px;font-weight:bold}
+.index-list li{margin:0 0 6px;text-align:left}
+.index-list a{font-weight:bold}
+.index-list .desc{color:#555;font-size:10.5pt}
+th,td{overflow-wrap:break-word;word-break:normal}
+@media print{a{color:#000;border-bottom:0}.toc{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<p class="meta"><a href="index.html">Оглавление GitHub</a> · <a href="../index.html">Общее оглавление</a></p>
+<h1 id="github">Организация пространства GitHub</h1>
+<p class="meta">Репозитории, команды, права, rulesets, приём сдач</p>
+<hr>
+<div class="toc">
+<ul>
+<li><a href="#1">1. Общая схема</a></li>
+<li><a href="#2">2. Что где лежит</a></li>
+<li><a href="#3">3. Создание организации и команд</a></li>
+<li><a href="#4">4. Создание репозиториев</a></li>
+<li><a href="#5">5. Защита ветки и тегов</a></li>
+<li><a href="#6">6. Автоматическая проверка</a></li>
+<li><a href="#7">7. Приём сдач</a></li>
+<li><a href="#8">8. Рекомендуемый порядок внедрения</a></li>
+</ul>
+</div>
+
+<p>Документ описывает рекомендуемую схему размещения материалов практики на GitHub: какие репозитории создаются, кому они принадлежат, как настроить права и защиту истории. Схема рассчитана на поток студентов и проверку срезов по тегам.</p>
+<hr />
+<h2 id="1">1. Общая схема</h2>
+<p>Используется одна организация GitHub и три типа репозиториев.</p>
+<table>
+<thead>
+<tr>
+<th>Репозиторий</th>
+<th>Назначение</th>
+<th>Кто пишет</th>
+<th>Видимость</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unf-practice-template</code></td>
+<td>шаблон студенческого репозитория</td>
+<td>преподаватель</td>
+<td>публичный, включён режим Template repository</td>
+</tr>
+<tr>
+<td><code>unf-practice-2026</code></td>
+<td>методичка, рубрика, приём сдач, issues, GitHub Pages</td>
+<td>преподаватель</td>
+<td>публичный</td>
+</tr>
+<tr>
+<td><code>unf-practice-2026-&lt;фамилия&gt;-&lt;группа&gt;</code></td>
+<td>работа одного студента</td>
+<td>студент</td>
+<td>публичный</td>
+</tr>
+</tbody>
+</table>
+<p>Схема «один студент — один репозиторий» выбрана по трём причинам:</p>
+<ol>
+<li><strong>Изоляция.</strong> Студент не может случайно изменить материалы другого студента или преподавателя.</li>
+<li><strong>История.</strong> Теги <code>sprint-1 … sprint-4</code> и релизы <code>.cfe</code> относятся к одному проекту и не пересекаются с чужими.</li>
+<li><strong>Проверка.</strong> Преподаватель проверяет конкретный тег и SHA, а не состояние общей ветки.</li>
+</ol>
+<p>Дополнительные правила:</p>
+<ul>
+<li>Репозиторий студента создаётся кнопкой <strong>Use this template</strong>, а не через Fork. Форк сохраняет ссылку на исходный репозиторий и историю, что затрудняет проверку.</li>
+<li>Шаблон и репозиторий преподавателя разделены: студент не должен иметь прав на изменение рубрики и шаблона.</li>
+<li>Все репозитории публичные. Публичность означает публикацию имени студента; согласие фиксируется до начала работы. При отказе используется никнейм и код группы (см. программу практики, п. 4.1).</li>
+</ul>
+<hr />
+<h2 id="2">2. Что где лежит</h2>
+<h3 id="21-unf-practice-2026">2.1. Репозиторий преподавателя <code>unf-practice-2026</code></h3>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_Задание/</code></td>
+<td>программа практики, Приложение А, обзор комплекта</td>
+</tr>
+<tr>
+<td><code>01_Организация/</code></td>
+<td>настоящая схема организации GitHub</td>
+</tr>
+<tr>
+<td><code>02_Инструкции/</code></td>
+<td>инструкции для студента и преподавателя, регламент обновления шаблона</td>
+</tr>
+<tr>
+<td><code>03_Проверка/</code></td>
+<td>рубрика, чек-лист среза</td>
+</tr>
+<tr>
+<td><code>scripts/collect.py</code></td>
+<td>сбор сдач по <code>submissions.csv</code>, клонирование зеркал, запуск проверок</td>
+</tr>
+<tr>
+<td><code>scripts/validate.py</code></td>
+<td>проверка структуры и содержания репозитория</td>
+</tr>
+<tr>
+<td><code>scripts/check_history.py</code></td>
+<td>проверка тега и истории коммитов</td>
+</tr>
+<tr>
+<td><code>.github/ISSUE_TEMPLATE/</code></td>
+<td>шаблон issue «Сдача спринта»</td>
+</tr>
+<tr>
+<td><code>students.example.csv</code></td>
+<td>шаблон ростера</td>
+</tr>
+<tr>
+<td><code>submissions.example.csv</code></td>
+<td>шаблон журнала сдач</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>площадка GitHub Pages</td>
+</tr>
+</tbody>
+</table>
+<p>Рабочие файлы <code>students.csv</code>, <code>submissions.csv</code> и отчёты в репозиторий не коммитятся: они содержат персональные данные и результаты проверки.</p>
+<h3 id="22">2.2. Репозиторий студента</h3>
+<p>Структура повторяет нумерацию артефактов и одинакова для всех:</p>
+<pre><code>unf-practice-2026-ivanov-ib01/
+├── README.md                 карточка проекта и статус спринтов
+├── ИНСТРУКЦИЯ.md             пошаговая инструкция по работе с репозиторием
+├── SUBMISSION.md             порядок сдачи контрольной точки
+├── 01_Устав/
+├── 02_Интервью/
+├── 03_As-Is/
+├── 04_Gap/
+├── 05_To-Be/
+├── 06_ТЗ/
+├── 07_Схема/
+├── 08_Расширение/
+├── 09_Листинги/
+├── 10_Демо/
+├── 11_Тесты/
+├── 12_UAT/
+├── 13_Руководство/
+├── 14_Эффект/
+└── 15_Рефлексия/
+</code></pre>
+<p>В каждом каталоге лежит <code>README.md</code> с требованиями к артефакту и именами файлов. Студент заменяет <code>README.md</code> содержанием артефакта только там, где это предусмотрено (артефакты 8, 15), в остальных случаях добавляет файлы рядом.</p>
+<hr />
+<h2 id="3">3. Создание организации и команд</h2>
+<ol>
+<li>Войдите в GitHub и нажмите <strong>+ → New organization</strong>. Достаточно бесплатного плана.</li>
+<li>Укажите имя, например <code>unf-practice</code>, и контактный адрес.</li>
+<li>В разделе <strong>People → Teams</strong> создайте команды:<br />
+   - <code>teachers</code> — преподаватели и ассистенты; участники команды — <strong>Member</strong>, ответственные — <strong>Maintainer</strong> команды; доступ к репозиториям выдаётся отдельно ролью <strong>Admin</strong>;<br />
+   - <code>students-2026</code> — студенты потока; доступ к репозиторию преподавателя — <strong>Read</strong>, к своим репозиториям — по выбранному варианту.</li>
+<li>В настройках организации включите двухфакторную аутентификацию для участников, если этого требует вуз.</li>
+</ol>
+<p>Роль внутри команды (<strong>Member/Maintainer</strong>) не равна роли на репозиторий (<strong>Read/Triage/Write/Maintain/Admin</strong>). Не путайте их при настройке прав.</p>
+<p>Для небольшого потока можно обойтись без организации: преподаватель создаёт два репозитория на своём аккаунте, студенты — на своих. Организация нужна, когда преподавателей несколько и требуется единая точка выдачи прав.</p>
+<hr />
+<h2 id="4">4. Создание репозиториев</h2>
+<h3 id="41-unf-practice-template">4.1. Шаблон <code>unf-practice-template</code></h3>
+<ol>
+<li>Создайте пустой публичный репозиторий <code>unf-practice-template</code>.</li>
+<li>Загрузите в него содержимое каталога <code>GitHub_шаблон</code> (все 15 каталогов, <code>README.md</code>, <code>ИНСТРУКЦИЯ.md</code>, <code>SUBMISSION.md</code>, <code>scripts/</code>, <code>.github/</code>, <code>LICENSE</code>).</li>
+<li>Откройте <strong>Settings → General</strong> и включите <strong>Template repository</strong>.</li>
+<li>Проверьте, что в <strong>Actions</strong> разрешены workflow: <strong>Settings → Actions → General → Allow all actions and reusable workflows</strong>, а <strong>Workflow permissions</strong> — <strong>Read repository contents and packages permissions</strong>.</li>
+<li>Зафиксируйте версию шаблона тегом, например <code>template-v1</code>, и не меняйте шаблон в середине семестра без необходимости.</li>
+</ol>
+<p>Важно: изменения в шаблоне не попадают в уже созданные репозитории студентов. Если требование меняется после старта, публикуйте объявление и инструкцию по ручному обновлению, а не молчаливую правку шаблона.</p>
+<h3 id="42-unf-practice-2026">4.2. Репозиторий преподавателя <code>unf-practice-2026</code></h3>
+<ol>
+<li>Создайте публичный репозиторий <code>unf-practice-2026</code>.</li>
+<li>Загрузите содержимое каталога <code>GitHub_преподаватель</code>.</li>
+<li>В <code>00_Задание</code> скопируйте актуальные <code>Программа_практики.md</code>, <code>Приложение_А_Промпт_ИИ_Заказчика.md</code>, <code>README.md</code> комплекта, <code>Выступление_на_кафедре.md</code> и <code>ИНСТРУКЦИЯ.md</code> из шаблона.</li>
+<li>Включите <strong>Issues</strong> (для приёма сдач) и <strong>Discussions</strong> по желанию.</li>
+<li>Настройте GitHub Pages: <strong>Settings → Pages → Deploy from a branch → main → /docs</strong>.</li>
+<li>Создайте метки: <code>сдача</code>, <code>sprint-1</code>, <code>sprint-2</code>, <code>sprint-3</code>, <code>sprint-4</code>, <code>принято</code>, <code>доработка</code>, <code>вопрос</code>.</li>
+<li>Создайте милестоуны по спринтам с датами контрольных точек.</li>
+</ol>
+<h3 id="43">4.3. Репозиторий студента</h3>
+<p>Вариант A — личный аккаунт студента (рекомендуется):</p>
+<ol>
+<li>Студент открывает <code>unf-practice-template</code> и нажимает <strong>Use this template → Create a new repository</strong>.</li>
+<li>Имя: <code>unf-practice-2026-&lt;фамилия&gt;-&lt;группа&gt;</code> латиницей, например <code>unf-practice-2026-ivanov-ib01</code>.</li>
+<li>Владелец — личный аккаунт студента, видимость — <strong>Public</strong>.</li>
+<li>Студент заполняет карточку <code>README.md</code> и работает по <code>ИНСТРУКЦИЯ.md</code>.</li>
+<li>Если преподаватель требует защиту истории, студент создаёт branch ruleset на <code>main</code> (<strong>Settings → Rules → Rulesets</strong>): <strong>Restrict deletions</strong> и <strong>Block force pushes</strong>. Tag ruleset на <code>sprint-*</code> доступен не на всех планах; если его нет, защиту обеспечивает <code>check_history.py</code>. Преподаватель не может принудительно включить ruleset в личном репозитории — для этого используйте вариант B.</li>
+</ol>
+<p>Вариант B — репозиторий в организации (для централизованного контроля):</p>
+<ol>
+<li>Преподаватель создаёт репозиторий из шаблона в организации и даёт студенту роль <strong>Admin</strong> или <strong>Maintain</strong> в этом репозитории.</li>
+<li>Студент принимает приглашение.</li>
+<li>Преподаватель сохраняет за собой роль <strong>Admin</strong>, чтобы восстановить доступ при потере аккаунта.</li>
+<li>Rulesets настраиваются на уровне организации или репозитория и действуют для студента принудительно.</li>
+</ol>
+<p>Не выдавайте студенту права на репозиторий преподавателя и на шаблон.</p>
+<hr />
+<h2 id="5">5. Защита ветки и тегов</h2>
+<p>Настройки выполняются в репозитории студента. Если репозиторий на личном аккаунте, ruleset создаёт студент; при варианте B — преподаватель на уровне организации или репозитория. В шаблоне и репозитории преподавателя защищается ветка <code>main</code>; теги <code>sprint-*</code> создаются только в студенческих репозиториях.</p>
+<h3 id="51-main">5.1. Ветка <code>main</code></h3>
+<p>Создайте ruleset:</p>
+<ul>
+<li><strong>Settings → Rules → Rulesets → New branch ruleset</strong>;</li>
+<li>target: <code>main</code>;</li>
+<li>включите <strong>Restrict deletions</strong> и <strong>Block force pushes</strong>;</li>
+<li>bypass list: <code>teachers</code> (преподаватель может исправить критическую ситуацию).</li>
+</ul>
+<p>Прямые push в <code>main</code> остаются разрешёнными: студент работает без pull request. Запрещается только переписывание истории и удаление ветки. В личном репозитории преподаватель обычно не является collaborator, поэтому bypass для <code>teachers</code> действует только в варианте B.</p>
+<h3 id="52-sprint-">5.2. Теги <code>sprint-*</code></h3>
+<p>Создайте tag ruleset:</p>
+<ul>
+<li>target: <code>sprint-*</code>;</li>
+<li>включите <strong>Restrict updates</strong> и <strong>Restrict deletions</strong>;</li>
+<li>bypass list: <code>teachers</code>.</li>
+</ul>
+<p>Это защищает сданный срез от перезаписи. Если нужна правка, студент создаёт новый тег <code>sprint-N-fix</code>, исходный тег сохраняется.</p>
+<p>Если tag rulesets недоступны на вашем плане, зафиксируйте правило в регламенте и проверяйте историю скриптом <code>check_history.py</code>.</p>
+<hr />
+<h2 id="6">6. Автоматическая проверка</h2>
+<p>В шаблоне уже настроен workflow <code>.github/workflows/validate.yml</code>. Он запускается:</p>
+<ul>
+<li>при push в <code>main</code> — проверяет структуру и содержание без привязки к спринту;</li>
+<li>при push тега <code>sprint-*</code> — определяет номер спринта, проверяет структуру, содержание, тег и историю коммитов;</li>
+<li>вручную через <strong>Actions → Проверка структуры → Run workflow</strong>.</li>
+</ul>
+<p>Результат виден в двух местах:</p>
+<ol>
+<li>Вкладка <strong>Actions</strong> — красный или зелёный статус запуска.</li>
+<li><strong>Summary</strong> запуска — полный текст отчёта с ошибками и предупреждениями.</li>
+</ol>
+<p>Локальная проверка перед сдачей:</p>
+<pre><code class="language-bash">python scripts/validate.py --sprint 1
+python scripts/check_history.py --tag sprint-1 --sprint 1
+</code></pre>
+<p>Проверка в Actions носит рекомендательный характер: она не заменяет содержательную проверку преподавателем. Отключение Actions студентом не влияет на оценку — преподаватель запускает те же скрипты у себя через <code>collect.py</code>.</p>
+<hr />
+<h2 id="7">7. Приём сдач</h2>
+<ol>
+<li>Студент устанавливает аннотированный тег <code>sprint-N</code> и открывает issue в <code>unf-practice-2026</code> по шаблону «Сдача спринта».</li>
+<li>Преподаватель проверяет, что в issue указаны репозиторий, спринт, тег и полный SHA.</li>
+<li>Строка переносится в локальный <code>submissions.csv</code>; время сдачи берётся из issue.</li>
+<li>Запускается сбор:</li>
+</ol>
+<pre><code class="language-bash">python scripts/collect.py --submissions submissions.csv --report report.md
+</code></pre>
+<ol start="5">
+<li>Скрипт клонирует зеркала в <code>.collect/cache</code>, проверяет тег, SHA, структуру, содержание и историю, формирует <code>report.md</code>.</li>
+<li>Замечания оформляются в issue; оценка фиксируется в ведомости и в публичном issue не указывается.</li>
+<li>В конце контрольной точки сохраняется зеркало:</li>
+</ol>
+<pre><code class="language-bash">git clone --mirror &lt;repo&gt; archive/&lt;student&gt;-sprint-N.git
+</code></pre>
+<hr />
+<h2 id="8">8. Рекомендуемый порядок внедрения</h2>
+<p>Пошаговый сценарий с командами, проверками и критериями приёмки пилота — <code>04_Внедрение/README.md</code>.</p>
+<ol>
+<li>Создать организацию и команды.</li>
+<li>Загрузить <code>GitHub_шаблон</code> в <code>unf-practice-template</code>, включить Template repository.</li>
+<li>Загрузить <code>GitHub_преподаватель</code> в <code>unf-practice-2026</code>, включить Issues и Pages.</li>
+<li>Настроить rulesets, метки и милестоуны.</li>
+<li>Выдать студентам ссылку на шаблон и инструкцию.</li>
+<li>Проверить схему на одном пилотном репозитории: создать, загрузить артефакты спринта 1, поставить тег, открыть issue, прогнать <code>collect.py</code>.</li>
+<li>Тиражировать на поток.</li>
+</ol>
+<hr>
+<p class="meta">Источник: <code>GitHub_преподаватель/01_Организация/README.md</code></p>
+</div>
+</body>
+</html>

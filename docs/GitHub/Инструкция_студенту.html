@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инструкция по работе с репозиторием</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+@media screen{.page{padding:12mm 14mm}}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+<style>
+a{color:#1f4e79;text-decoration:none;border-bottom:1px solid #c9d6e3}
+a:hover{border-bottom-color:#1f4e79}
+.page > .meta:first-child{text-align:right;margin:0 0 14px;font-size:10pt}
+.toc{background:#f7f9fb;border:1px solid #d7e2ec;border-left:4px solid #1f4e79;padding:10px 14px;margin:0 0 18px;font-size:10.5pt;line-height:1.4}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0;text-align:left}
+.toc a{border-bottom:0}
+.toc p{margin:0 0 4px;font-weight:bold}
+.index-list li{margin:0 0 6px;text-align:left}
+.index-list a{font-weight:bold}
+.index-list .desc{color:#555;font-size:10.5pt}
+th,td{overflow-wrap:break-word;word-break:normal}
+@media print{a{color:#000;border-bottom:0}.toc{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<p class="meta"><a href="index.html">Оглавление GitHub</a> · <a href="../index.html">Общее оглавление</a></p>
+<h1 id="_1">Инструкция по работе с репозиторием</h1>
+<p class="meta">Полный путь студента: от создания репозитория до сдачи</p>
+<hr>
+<div class="toc">
+<ul>
+<li><a href="#1">1. Что где лежит</a></li>
+<li><a href="#2">2. Что понадобится</a></li>
+<li><a href="#3">3. Создание репозитория</a></li>
+<li><a href="#4-github-desktop">4. Установка GitHub Desktop</a></li>
+<li><a href="#5">5. Загрузка файлов</a></li>
+<li><a href="#6-release">6. Расширение конфигурации и Release</a></li>
+<li><a href="#7">7. Видеодемонстрация</a></li>
+<li><a href="#8">8. Сдача контрольной точки</a></li>
+<li><a href="#9">9. Если нужны исправления</a></li>
+<li><a href="#10">10. Частые ошибки</a></li>
+<li><a href="#11-git">11. Шпаргалка по Git</a></li>
+</ul>
+</div>
+
+<p>Настоящая инструкция описывает полный путь: от создания репозитория до сдачи контрольной точки. Рассчитана на студента, который ранее не работал с Git. Основной рекомендуемый способ — GitHub Desktop; браузерный вариант и командная строка приведены как альтернативы.</p>
+<hr />
+<h2 id="1">1. Что где лежит</h2>
+<table>
+<thead>
+<tr>
+<th>Куда смотреть</th>
+<th>Что там</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>карточка проекта: ФИО, группа, тема, ссылка на демонстрацию, статус спринтов</td>
+</tr>
+<tr>
+<td><code>ИНСТРУКЦИЯ.md</code></td>
+<td>этот документ</td>
+</tr>
+<tr>
+<td><code>SUBMISSION.md</code></td>
+<td>краткая памятка по сдаче: тег, SHA, issue</td>
+</tr>
+<tr>
+<td><code>01_Устав/</code></td>
+<td>артефакт 1, файл <code>ustav.md</code></td>
+</tr>
+<tr>
+<td><code>02_Интервью/</code></td>
+<td>артефакт 2, файл <code>log.md</code> и скриншоты в <code>screenshots/</code></td>
+</tr>
+<tr>
+<td><code>03_As-Is/</code></td>
+<td>артефакт 3, файлы <code>process.bpmn</code> и <code>process.png</code></td>
+</tr>
+<tr>
+<td><code>04_Gap/</code></td>
+<td>артефакт 4, файл <code>gap.md</code></td>
+</tr>
+<tr>
+<td><code>05_To-Be/</code></td>
+<td>артефакт 5, файлы <code>process.bpmn</code> и <code>process.png</code></td>
+</tr>
+<tr>
+<td><code>06_ТЗ/</code></td>
+<td>артефакт 6, файл <code>user-stories.md</code></td>
+</tr>
+<tr>
+<td><code>07_Схема/</code></td>
+<td>артефакт 7, файлы <code>schema.md</code> и <code>schema.png</code> или <code>schema.svg</code></td>
+</tr>
+<tr>
+<td><code>08_Расширение/</code></td>
+<td>артефакт 8: <code>src/</code> с исходниками EDT и <code>README.md</code> со ссылкой на Release и SHA-256</td>
+</tr>
+<tr>
+<td><code>09_Листинги/</code></td>
+<td>артефакт 9, файл <code>listing.bsl</code></td>
+</tr>
+<tr>
+<td><code>10_Демо/</code></td>
+<td>артефакт 10, <code>README.md</code> со ссылкой на видео</td>
+</tr>
+<tr>
+<td><code>11_Тесты/</code></td>
+<td>артефакт 11, <code>test-cases.md</code>, при желании <code>features/*.feature</code></td>
+</tr>
+<tr>
+<td><code>12_UAT/</code></td>
+<td>артефакт 12, <code>protocol.md</code> и скриншоты в <code>screenshots/</code></td>
+</tr>
+<tr>
+<td><code>13_Руководство/</code></td>
+<td>артефакт 13, <code>guide.md</code> и <code>guide.pdf</code></td>
+</tr>
+<tr>
+<td><code>14_Эффект/</code></td>
+<td>артефакт 14, <code>calculation.md</code> и <code>effect.csv</code></td>
+</tr>
+<tr>
+<td><code>15_Рефлексия/</code></td>
+<td>артефакт 15, содержимое в <code>README.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Правило: <strong>один каталог — один артефакт</strong>. Не складывайте все файлы в корень и не создавайте новые каталоги верхнего уровня без согласования.</p>
+<hr />
+<h2 id="2">2. Что понадобится</h2>
+<ol>
+<li>Аккаунт GitHub. Желательно включить двухфакторную аутентификацию.</li>
+<li>Браузер для работы с сайтом.</li>
+<li>GitHub Desktop (рекомендуется) — позволяет загружать файлы без командной строки.</li>
+<li>Редактор: Visual Studio Code, Notepad++ или любой удобный.</li>
+<li>Для BPMN: draw.io, Camunda Modeler, Bizagi, Storm BPMN — на выбор.</li>
+<li>Для расширения: 1С:EDT или Конфигуратор.</li>
+</ol>
+<p>Git устанавливается вместе с GitHub Desktop. Отдельная установка нужна только для варианта с командной строкой.</p>
+<hr />
+<h2 id="3">3. Создание репозитория</h2>
+<ol>
+<li>Откройте страницу шаблона <code>unf-practice-template</code> (ссылку выдаёт преподаватель).</li>
+<li>Нажмите <strong>Use this template → Create a new repository</strong>.</li>
+<li>Владелец — ваш личный аккаунт (или организация, если преподаватель выдал репозиторий там).</li>
+<li>Имя: <code>unf-practice-2026-&lt;фамилия&gt;-&lt;группа&gt;</code> латиницей, без пробелов. Пример: <code>unf-practice-2026-ivanov-ib01</code>.</li>
+<li>Видимость — <strong>Public</strong>. Закрытый репозиторий не проверяется.</li>
+<li>Нажмите <strong>Create repository</strong>.</li>
+<li>Сразу откройте <code>README.md</code>, нажмите карандаш и заполните карточку:</li>
+</ol>
+<pre><code class="language-markdown">**ФИО:** Иванов Иван Иванович
+**Группа:** ИБ-01
+**Тема:** Согласование индивидуальных скидок для ключевых клиентов
+**Демонстрация:** https://...
+**Репозиторий:** https://github.com/&lt;логин&gt;/unf-practice-2026-ivanov-ib01
+</code></pre>
+<p>Поле «Демонстрация» заполняется к третьему спринту, когда появится видео. До этого можно оставить ссылку на будущий ролик или указать «будет добавлено в спринте 3» — автоматическая проверка начнёт требовать ссылку только с третьего спринта.</p>
+<hr />
+<h2 id="4-github-desktop">4. Установка GitHub Desktop</h2>
+<ol>
+<li>Скачайте GitHub Desktop с <code>https://desktop.github.com</code> и установите.</li>
+<li>Войдите тем же аккаунтом GitHub.</li>
+<li>Выберите <strong>File → Clone repository → GitHub.com</strong>, найдите свой репозиторий и клонируйте его в удобную папку, например <code>D:\Учёба\unf-practice-2026-ivanov-ib01</code>.</li>
+</ol>
+<p>После клонирования папка на компьютере связана с репозиторием на GitHub. Все изменения вы вносите в файлы на компьютере, затем фиксируете и отправляете.</p>
+<hr />
+<h2 id="5">5. Загрузка файлов</h2>
+<h3 id="51-github-desktop">5.1. Через GitHub Desktop (рекомендуется)</h3>
+<ol>
+<li>Откройте папку репозитория на компьютере.</li>
+<li>Скопируйте подготовленные файлы в нужный каталог, соблюдая имена:<br />
+   - <code>01_Устав/ustav.md</code>;<br />
+   - <code>02_Интервью/log.md</code>;<br />
+   - <code>03_As-Is/process.bpmn</code> и <code>process.png</code>;<br />
+   - и так далее по таблице раздела 1.</li>
+<li>Вернитесь в GitHub Desktop. Слева появится список изменённых файлов.</li>
+<li>Внизу введите сообщение коммита, например <code>Спринт 1: устав и лог интервью</code>, и нажмите <strong>Commit to main</strong>.</li>
+<li>Нажмите <strong>Push origin</strong>, чтобы отправить изменения на GitHub.</li>
+</ol>
+<p>Требование к истории: <strong>не менее трёх коммитов на спринт</strong>, распределённых по неделям. Не делайте один коммит со всем спринтом — это рассматривается как отсутствие истории работы. Начальный коммит, созданный GitHub при копировании шаблона, не учитывается: нужны три собственных коммита.</p>
+<p>Примеры сообщений:</p>
+<ul>
+<li><code>Спринт 1: черновик устава</code></li>
+<li><code>Спринт 1: лог интервью, 12 вопросов</code></li>
+<li><code>Спринт 1: модель As-Is и таблица шагов</code></li>
+<li><code>Спринт 2: матрица gap-анализа</code></li>
+<li><code>Спринт 2: To-Be, user stories, схема расширения</code></li>
+</ul>
+<h3 id="52">5.2. Через браузер</h3>
+<ol>
+<li>Откройте репозиторий на GitHub.</li>
+<li>Перейдите в нужный каталог.</li>
+<li>Нажмите <strong>Add file → Upload files</strong>.</li>
+<li>Перетащите файлы, при необходимости переименуйте.</li>
+<li>Внизу введите сообщение коммита и нажмите <strong>Commit changes</strong>.</li>
+</ol>
+<p>Браузер удобен для текстовых файлов и небольших изображений. Для папки <code>src/</code> с исходниками EDT и для массовой загрузки лучше использовать GitHub Desktop.</p>
+<h3 id="53">5.3. Через командную строку</h3>
+<pre><code class="language-bash">git clone https://github.com/&lt;логин&gt;/unf-practice-2026-ivanov-ib01.git
+cd unf-practice-2026-ivanov-ib01
+# скопировать файлы в нужные каталоги
+git add .
+git commit -m &quot;Спринт 1: устав и лог интервью&quot;
+git push origin main
+</code></pre>
+<hr />
+<h2 id="6-release">6. Расширение конфигурации и Release</h2>
+<p>Файл <code>.cfe</code> в репозиторий не коммитится. Он прикладывается к GitHub Release.</p>
+<ol>
+<li>Соберите расширение и выгрузите файл <code>.cfe</code>.</li>
+<li>На странице репозитория откройте <strong>Releases → Draft a new release</strong>.</li>
+<li>Тег версии: <code>v1.0</code> (не <code>sprint-1</code>; теги спринтов ставятся отдельно).</li>
+<li>Заголовок: <code>Расширение v1.0</code>.</li>
+<li>Прикрепите файл <code>.cfe</code> в разделе <strong>Attach binaries</strong>.</li>
+<li>Опубликуйте релиз.</li>
+<li>Вычислите SHA-256 файла:</li>
+</ol>
+<p>Windows (командная строка):</p>
+<pre><code class="language-bat">certutil -hashfile Расш_СогласованиеСкидок.cfe SHA256
+</code></pre>
+<p>Linux или macOS:</p>
+<pre><code class="language-bash">sha256sum Расш_СогласованиеСкидок.cfe
+</code></pre>
+<ol start="8">
+<li>Запишите в <code>08_Расширение/README.md</code>:</li>
+</ol>
+<pre><code class="language-markdown">- Релиз: https://github.com/&lt;логин&gt;/&lt;репозиторий&gt;/releases/tag/v1.0
+- SHA-256: &lt;64 шестнадцатеричных символа&gt;
+- Платформа: 1С:Предприятие 8.3.XX
+- Конфигурация: 1С:Управление нашей фирмой, ред. 3.0
+</code></pre>
+<p>Исходники расширения в формате EDT размещаются в <code>08_Расширение/src/</code>. Пустой каталог не принимается.</p>
+<hr />
+<h2 id="7">7. Видеодемонстрация</h2>
+<ol>
+<li>Запишите ролик 3–5 минут по сценарию из артефакта 10.</li>
+<li>Загрузите на YouTube, VK Видео, Rutube или другой внешний хостинг.</li>
+<li>Проверьте, что ссылка открывается без запроса доступа.</li>
+<li>В <code>10_Демо/README.md</code> укажите ссылку и текстовый сценарий.</li>
+</ol>
+<p>Файл <code>.mp4</code> в репозиторий не кладётся: он превышает разумный размер и не проверяется автоматически.</p>
+<hr />
+<h2 id="8">8. Сдача контрольной точки</h2>
+<p>Сдача выполняется в два действия: тег и issue.</p>
+<h3 id="81">8.1. Поставить тег</h3>
+<p>Тег должен быть <strong>аннотированным</strong> и стоять на коммите, в котором уже есть все артефакты спринта и предыдущих спринтов.</p>
+<p>Через командную строку (в папке репозитория):</p>
+<pre><code class="language-bash">git checkout main
+git pull
+git tag -a sprint-1 -m &quot;Спринт 1: обследование&quot;
+git push origin sprint-1
+</code></pre>
+<p>Если вы работаете только в GitHub Desktop, откройте <strong>Repository → Open in Command Prompt</strong> (или Terminal) и выполните те же команды.</p>
+<p>Получить полный SHA коммита:</p>
+<pre><code class="language-bash">git rev-parse &quot;sprint-1^{commit}&quot;
+</code></pre>
+<p>Скопируйте 40-символьный SHA — он понадобится в issue.</p>
+<h3 id="82-issue">8.2. Открыть issue</h3>
+<ol>
+<li>Перейдите в репозиторий преподавателя <code>unf-practice-2026</code>.</li>
+<li>Откройте <strong>Issues → New issue → Сдача спринта</strong>.</li>
+<li>Заполните:<br />
+   - ФИО и группу;<br />
+   - ссылку на свой репозиторий;<br />
+   - номер спринта;<br />
+   - тег <code>sprint-N</code>;<br />
+   - полный SHA;<br />
+   - отметки самопроверки.</li>
+<li>Отправьте issue. Время создания issue является серверным и определяет срок сдачи.</li>
+</ol>
+<p>Проверяется именно тег и указанный SHA, а не текущее состояние ветки <code>main</code>.</p>
+<h3 id="83">8.3. Что проверить перед сдачей</h3>
+<ul>
+<li>☐ Все артефакты спринта лежат в своих каталогах и названы по шаблону.</li>
+<li>☐ Артефакты предыдущих спринтов не удалены.</li>
+<li>☐ <code>README.md</code> заполнен: ФИО, группа, тема, ссылка на демонстрацию.</li>
+<li>☐ В репозитории нет файлов <code>.cfe</code>, <code>.mp4</code>, <code>.mov</code>.</li>
+<li>☐ Текстовые документы представлены в Markdown и PDF.</li>
+<li>☐ Модели BPMN сохранены в <code>.bpmn</code> и <code>.png</code>, файлы открываются.</li>
+<li>☐ В листинге нет <code>TODO</code>, <code>ЗАГЛУШКА</code>, <code>FIXME</code>.</li>
+<li>☐ Actions не показывает ошибок (вкладка <strong>Actions</strong>).</li>
+<li>☐ Тег аннотированный, стоит на нужном коммите.</li>
+<li>☐ В issue указан полный SHA.</li>
+</ul>
+<hr />
+<h2 id="9">9. Если нужны исправления</h2>
+<p>Не переписывайте историю, не делайте <code>push --force</code>, не удаляйте тег. Порядок:</p>
+<ol>
+<li>Внесите исправления и закоммитьте.</li>
+<li>Поставьте новый аннотированный тег: <code>git tag -a sprint-1-fix -m "Спринт 1: исправление"</code>.</li>
+<li>Отправьте тег: <code>git push origin sprint-1-fix</code>.</li>
+<li>Откройте новое issue или допишите комментарий в существующем с новым тегом и SHA.</li>
+</ol>
+<p>Исходный тег <code>sprint-1</code> сохраняется.</p>
+<hr />
+<h2 id="10">10. Частые ошибки</h2>
+<table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Что происходит</th>
+<th>Как исправить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Репозиторий создан через Fork</td>
+<td>Сохраняется чужая история, проверка усложняется</td>
+<td>Создать заново через <strong>Use this template</strong></td>
+</tr>
+<tr>
+<td>Один коммит на весь спринт</td>
+<td>Не подтверждена история работы</td>
+<td>Разбить работу на 3+ коммита по неделям</td>
+</tr>
+<tr>
+<td><code>.cfe</code> загружен в репозиторий</td>
+<td>Нарушено правило хранения бинарных файлов</td>
+<td>Удалить из репозитория, приложить к Release</td>
+</tr>
+<tr>
+<td>Видео <code>.mp4</code> в репозитории</td>
+<td>Превышает лимиты, не проверяется</td>
+<td>Загрузить на хостинг, в README дать ссылку</td>
+</tr>
+<tr>
+<td>Тег поставлен на старый коммит</td>
+<td>В срез не попали последние файлы</td>
+<td>Поставить тег заново на актуальный коммит; при уже сданном срезе — <code>sprint-N-fix</code></td>
+</tr>
+<tr>
+<td>Лёгкий тег вместо аннотированного</td>
+<td>Замечание автоматической проверки</td>
+<td><code>git tag -a</code>, а не <code>git tag</code></td>
+</tr>
+<tr>
+<td>Нет PDF</td>
+<td>Нарушено требование к форматам</td>
+<td>Экспортировать документ в PDF и добавить рядом</td>
+</tr>
+<tr>
+<td>Технические вопросы в логе интервью</td>
+<td>Нарушена роль ИИ-заказчика</td>
+<td>Переформулировать вопросы в бизнес-плоскости</td>
+</tr>
+<tr>
+<td>Заглушки в листинге</td>
+<td>Артефакт не принимается</td>
+<td>Убрать <code>TODO</code>, <code>ЗАГЛУШКА</code>, <code>FIXME</code></td>
+</tr>
+<tr>
+<td>Удалены артефакты прошлого спринта</td>
+<td>Нарушена прослеживаемость</td>
+<td>Восстановить файлы и поставить новый тег</td>
+</tr>
+<tr>
+<td><code>push --force</code></td>
+<td>История переписана, срез невозможно проверить</td>
+<td>Не использовать; при необходимости — новый тег</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-git">11. Шпаргалка по Git</h2>
+<pre><code class="language-bash"># состояние репозитория
+git status
+
+# добавить все изменения и закоммитить
+git add .
+git commit -m &quot;Спринт 1: устав и лог интервью&quot;
+
+# отправить изменения
+git push origin main
+
+# аннотированный тег
+git tag -a sprint-1 -m &quot;Спринт 1: обследование&quot;
+git push origin sprint-1
+
+# полный SHA коммита, на который указывает тег
+git rev-parse &quot;sprint-1^{commit}&quot;
+
+# список тегов
+git tag -n
+
+# проверка структуры и содержания локально
+python scripts/validate.py --sprint 1
+
+# проверка тега и истории
+python scripts/check_history.py --tag sprint-1 --sprint 1
+</code></pre>
+<p>Если команда <code>python</code> не найдена, используйте <code>py</code> (Windows) или <code>python3</code> (Linux/macOS).</p>
+<hr>
+<p class="meta">Источник: <code>GitHub_шаблон/ИНСТРУКЦИЯ.md</code></p>
+</div>
+</body>
+</html>

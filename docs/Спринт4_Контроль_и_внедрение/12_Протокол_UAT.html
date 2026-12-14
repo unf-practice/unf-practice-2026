@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакт 12. Протокол приёмочного тестирования (UAT)</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+blockquote{margin:0 0 3mm 6mm;padding:2mm 0 2mm 4mm;border-left:2px solid #c9d6e3;color:#333}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media screen{.page{padding:12mm 14mm}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Артефакт 12. Протокол приёмочного тестирования (UAT)</h1>
+<p class="meta">Спринт 4. Контроль и внедрение · Роль: руководитель проекта<br>
+Вес в итоговой оценке: 4 % · Срок представления: неделя 14</p>
+<hr>
+
+<h2>1. Назначение артефакта</h2>
+<p>Протокол фиксирует результат приёмочного тестирования, в ходе которого ИИ-заказчик подтверждает соответствие решения первоначальной проблеме либо формулирует замечания. Артефакт замыкает цепочку: проблема, выявленная в интервью, признаётся решённой тем же заказчиком.</p>
+<p>Артефакт выполняет две функции:</p>
+<ol>
+<li>Подтверждает достижение цели проекта с позиции заказчика, а не исполнителя.</li>
+<li>Фиксирует остаточные замечания и ограничения решения.</li>
+</ol>
+
+<h2>2. Теоретические сведения</h2>
+<p><b>Приёмочное тестирование (UAT, User Acceptance Testing)</b> — вид тестирования, при котором заказчик проверяет соответствие решения бизнес-требованиям и принимает решение о готовности к эксплуатации. В отличие от функционального тестирования, выполняемого исполнителем, UAT проводится с позиции потребителя.</p>
+<p><b>Порядок проведения:</b></p>
+<ol>
+<li>Исполнитель представляет сценарий проверки и результаты тест-кейсов.</li>
+<li>Заказчик выполняет сценарий либо наблюдает его выполнение.</li>
+<li>Заказчик оценивает соответствие требованиям.</li>
+<li>Выносится вердикт: «ПРИНЯТО» либо «НЕ ПРИНЯТО» с перечнем замечаний.</li>
+</ol>
+<p>В учебном проекте заказчиком выступает модель искусственного интеллекта, настроенная согласно Приложению А.</p>
+
+<h2>3. Порядок выполнения</h2>
+<ol>
+<li><b>Подготовить пакет представления:</b> описание сценария, скриншоты либо видеозапись, результаты тест-кейсов.</li>
+<li><b>Передать пакет ИИ-заказчику</b> с промптом приёмочного тестирования (Приложение А, п. 6.3).</li>
+<li><b>Зафиксировать ответ</b> без редактирования.</li>
+<li><b>Обработать замечания:</b> при вердикте «НЕ ПРИНЯТО» — устранить дефекты, повторить представление.</li>
+<li><b>Оформить протокол</b> по шаблону раздела 4.</li>
+<li><b>Приложить экспорт диалога</b> либо скриншоты с датой и временем.</li>
+</ol>
+<p>Допускается не более двух циклов доработки. Если после второго цикла вердикт остаётся отрицательным, замечания фиксируются как ограничения решения и отражаются в артефактах 13 и 15.</p>
+
+<h2>4. Шаблон протокола</h2>
+<pre>ПРОТОКОЛ ПРИЁМОЧНОГО ТЕСТИРОВАНИЯ
+
+Проект: ______________________________________________
+Дата и время: ________________________________________
+Модель ИИ-заказчика: _________________________________
+Персона: _____________________________________________
+
+ПРЕДСТАВЛЕННЫЕ МАТЕРИАЛЫ
+1. Сценарий: _________________________________________
+2. Скриншоты / видеозапись: __________________________
+3. Результаты тест-кейсов: ___________________________
+
+СООТВЕТСТВИЕ ТРЕБОВАНИЯМ
+Т-1: выполнено / не выполнено — ______________________
+Т-2: выполнено / не выполнено — ______________________
+...
+
+ВЕРДИКТ ЗАКАЗЧИКА
+[ПРИНЯТО / НЕ ПРИНЯТО]
+
+ЗАМЕЧАНИЯ
+1. ___________________________________________________
+2. ___________________________________________________
+3. ___________________________________________________
+
+ДЕЙСТВИЯ ПО ЗАМЕЧАНИЯМ
+1. ___________________________________________________
+2. ___________________________________________________
+
+ПОВТОРНОЕ ПРЕДСТАВЛЕНИЕ
+Дата: ______________  Вердикт: _______________________</pre>
+
+<h2>5. Пример (фрагмент)</h2>
+<blockquote>
+<p><b>Проект:</b> согласование индивидуальных скидок.</p>
+<p><b>Дата:</b> 12 декабря, 14:30. <b>Модель:</b> согласно Приложению А. <b>Персона:</b> Сергей Николаевич, коммерческий директор ООО «СнабТорг».</p>
+<p><b>Представленные материалы:</b> сценарий проверки, видеозапись 4 мин 20 с, результаты 10 тест-кейсов.</p>
+<p><b>Соответствие требованиям:</b></p>
+<ul>
+<li>Т-1 — выполнено: история решений доступна, содержит лицо, дату, величину.</li>
+<li>Т-2 — выполнено: несогласованная скидка блокируется.</li>
+<li>Т-3 — выполнено частично: заявка создаётся в системе, уведомление реализовано в объёме границ проекта.</li>
+<li>Т-4 — выполнено: просроченная заявка выделяется.</li>
+</ul>
+<p><b>Вердикт заказчика:</b> ПРИНЯТО.</p>
+<p><b>Замечания:</b></p>
+<ol>
+<li>Неясно, что произойдёт, если согласующее лицо отсутствует более суток; требуется регламент эскалации.</li>
+<li>История согласований не выведена в отдельный отчёт; для ежемесячного контроля этого недостаточно.</li>
+</ol>
+<p><b>Действия по замечаниям:</b> замечание 1 отнесено к ограничениям решения и зафиксировано в руководстве пользователя; замечание 2 включено в перспективные направления.</p>
+<p><b>Повторное представление:</b> не требуется.</p>
+</blockquote>
+
+<h2>6. Критерии приёмки</h2>
+<ul>
+<li>Представлен пакет материалов: сценарий, скриншоты либо видеозапись, результаты тест-кейсов.</li>
+<li>Указаны дата, время, модель и персона ИИ-заказчика.</li>
+<li>Зафиксировано соответствие каждому требованию.</li>
+<li>Вердикт вынесен в установленной форме.</li>
+<li>Замечания перечислены с указанием сценария проявления.</li>
+<li>Определены действия по замечаниям.</li>
+<li>Приложен экспорт диалога либо скриншоты.</li>
+<li>При отрицательном вердикте выполнено повторное представление либо замечания отнесены к ограничениям.</li>
+</ul>
+
+<h2>7. Типичные ошибки</h2>
+<table>
+<thead><tr><th>Ошибка</th><th>Последствие</th><th>Способ устранения</th></tr></thead>
+<tbody>
+<tr><td>Представлены только скриншоты без сценария</td><td>Заказчик не может оценить решение</td><td>Приложить сценарий и результаты проверок</td></tr>
+<tr><td>Вердикт сформулирован самостоятельно</td><td>Приёмка не подтверждена заказчиком</td><td>Получить вердикт от ИИ и зафиксировать</td></tr>
+<tr><td>Замечания проигнорированы</td><td>Решение не соответствует требованиям</td><td>Отработать либо отнести к ограничениям</td></tr>
+<tr><td>Отсутствует экспорт диалога</td><td>Невозможно подтвердить приёмку</td><td>Приложить экспорт или скриншоты</td></tr>
+<tr><td>Более двух циклов доработки</td><td>Нарушение регламента</td><td>Зафиксировать ограничения и завершить</td></tr>
+<tr><td>Замечания без указания сценария</td><td>Невозможно воспроизвести дефект</td><td>Указать сценарий проявления</td></tr>
+</tbody>
+</table>
+
+<h2>8. Связь со следующим артефактом</h2>
+<p>Замечания, отнесённые к ограничениям, включаются в руководство пользователя (артефакт 13) и в раздел рефлексии (артефакт 15). Подтверждённый эффект используется при расчёте экономической эффективности (артефакт 14).</p>
+</div>
+</body>
+</html>

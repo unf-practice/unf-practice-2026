@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакт 10. Скринкаст демонстрации</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media screen{.page{padding:12mm 14mm}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Артефакт 10. Скринкаст демонстрации</h1>
+<p class="meta">Спринт 3. Реализация · Роль: разработчик 1С<br>
+Вес в итоговой оценке: 8 % · Срок представления: неделя 12 (контрольная точка 3)</p>
+<hr>
+
+<h2>1. Назначение артефакта</h2>
+<p>Скринкаст подтверждает работоспособность решения в интерфейсе информационной системы. Видеозапись демонстрирует полный сценарий: от открытия формы до получения результата, включая срабатывание контроля и фиксацию данных.</p>
+<p>Артефакт выполняет две функции:</p>
+<ol>
+<li>Исключает расхождение между заявленным и фактическим поведением системы.</li>
+<li>Служит основой для приёмочного тестирования (артефакт 12) и руководства пользователя (артефакт 13).</li>
+</ol>
+
+<h2>2. Требования к записи</h2>
+<table>
+<thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Продолжительность</td><td>3–5 минут</td></tr>
+<tr><td>Разрешение</td><td>не менее 1280 × 720</td></tr>
+<tr><td>Формат</td><td>MP4 (H.264)</td></tr>
+<tr><td>Звук</td><td>обязательное комментирование действий</td></tr>
+<tr><td>Курсор</td><td>видимый, при необходимости — подсветка</td></tr>
+<tr><td>Данные</td><td>демонстрационные, персональные данные отсутствуют</td></tr>
+</tbody>
+</table>
+<p>Комментирование обязательно: видеоряд без пояснений не позволяет установить, какое действие выполняется и с какой целью.</p>
+
+<h2>3. Структура записи</h2>
+<table>
+<thead><tr><th>Этап</th><th>Продолжительность</th><th>Содержание</th></tr></thead>
+<tbody>
+<tr><td>1. Вступление</td><td>15–20 с</td><td>Наименование проекта, демонстрируемое требование</td></tr>
+<tr><td>2. Исходное состояние</td><td>30–40 с</td><td>Форма до выполнения действия, исходные данные</td></tr>
+<tr><td>3. Основной сценарий</td><td>90–120 с</td><td>Выполнение действия, реакция системы</td></tr>
+<tr><td>4. Негативный сценарий</td><td>40–60 с</td><td>Проверка контроля: попытка нарушения правила</td></tr>
+<tr><td>5. Результат</td><td>30–40 с</td><td>Подтверждение фиксации данных, история, отчёт</td></tr>
+<tr><td>6. Заключение</td><td>15–20 с</td><td>Соответствие требованию, ограничения</td></tr>
+</tbody>
+</table>
+
+<h2>4. Порядок выполнения</h2>
+<ol>
+<li><b>Подготовить демонстрационные данные.</b> Создать контрагента, заказ и значения, достаточные для демонстрации всех сценариев.</li>
+<li><b>Составить сценарий записи</b> по структуре раздела 3; текст комментариев записать заранее.</li>
+<li><b>Настроить запись.</b> Использовать OBS Studio, встроенные средства операционной системы либо средства записи экрана.</li>
+<li><b>Выполнить запись</b> без монтажа ключевых моментов; допускается ускорение пауз.</li>
+<li><b>Проверить запись</b> на наличие звука, читаемость текста, отсутствие персональных данных.</li>
+<li><b>Приложить сценарий</b> в текстовом виде к артефакту.</li>
+</ol>
+
+<h2>5. Шаблон сценария</h2>
+<pre>СЦЕНАРИЙ СКРИНКАСТА
+
+Проект: ______________________________________________
+Демонстрируемые требования: Т-N, Т-M
+
+00:00–00:20  Вступление
+  Комментарий: _______________________________________
+
+00:20–01:00  Исходное состояние
+  Действия: __________________________________________
+  Комментарий: _______________________________________
+
+01:00–03:00  Основной сценарий
+  Действия: __________________________________________
+  Ожидаемый результат: _______________________________
+
+03:00–04:00  Негативный сценарий
+  Действия: __________________________________________
+  Ожидаемый результат: _______________________________
+
+04:00–04:40  Результат
+  Действия: __________________________________________
+
+04:40–05:00  Заключение
+  Комментарий: _______________________________________</pre>
+
+<h2>6. Пример (фрагмент сценария)</h2>
+<blockquote>
+<p><b>Проект:</b> согласование индивидуальных скидок. <b>Требования:</b> Т-1, Т-2, Т-3.</p>
+<p><b>00:00–00:20.</b> «Демонстрируется доработка заказа клиента: контроль предельной скидки и фиксация истории согласования».</p>
+<p><b>00:20–01:00.</b> Открывается заказ клиента № 1024 со скидкой 5 %. Показывается, что команда отправки на согласование недоступна.</p>
+<p><b>01:00–03:00.</b> Скидка изменяется на 12 %, превышающую предел 7 %. Нажимается команда «Отправить на согласование». Документ переходит в статус «На согласовании», в регистре истории появляется запись.</p>
+<p><b>03:00–04:00.</b> Выполняется попытка записать заказ со скидкой 12 % без согласования — система отменяет запись и выводит сообщение.</p>
+<p><b>04:00–04:40.</b> Открывается история согласований: отображаются лицо, дата, время и величина скидки.</p>
+<p><b>04:40–05:00.</b> «Решение закрывает требования Т-1, Т-2, Т-3. Ограничение: уведомление согласующему лицу реализовано в объёме, предусмотренном границами проекта».</p>
+</blockquote>
+
+<h2>7. Критерии приёмки</h2>
+<ul>
+<li>Продолжительность 3–5 минут.</li>
+<li>Разрешение не менее 1280 × 720, формат MP4.</li>
+<li>Присутствует звуковое комментирование действий.</li>
+<li>Продемонстрирован основной сценарий полностью.</li>
+<li>Продемонстрирован не менее одного негативного сценария.</li>
+<li>Подтверждена фиксация данных (история, регистр, отчёт).</li>
+<li>Отсутствуют персональные и конфиденциальные данные.</li>
+<li>Приложен текстовый сценарий записи.</li>
+</ul>
+
+<h2>8. Типичные ошибки</h2>
+<table>
+<thead><tr><th>Ошибка</th><th>Последствие</th><th>Способ устранения</th></tr></thead>
+<tbody>
+<tr><td>Запись без комментариев</td><td>Невозможно установить цель действий</td><td>Записать звуковое сопровождение</td></tr>
+<tr><td>Демонстрация только успешного сценария</td><td>Не подтверждён контроль</td><td>Включить негативную проверку</td></tr>
+<tr><td>Продолжительность менее 3 минут</td><td>Сценарий неполон</td><td>Расширить запись по структуре</td></tr>
+<tr><td>Наличие персональных данных</td><td>Нарушение требований</td><td>Использовать демонстрационные данные</td></tr>
+<tr><td>Запись с паузами и переключениями</td><td>Снижение качества демонстрации</td><td>Ускорить паузы при монтаже</td></tr>
+<tr><td>Отсутствие текстового сценария</td><td>Затруднена проверка</td><td>Приложить сценарий</td></tr>
+</tbody>
+</table>
+
+<h2>9. Связь со следующим артефактом</h2>
+<p>Продемонстрированные сценарии переносятся в тест-кейсы (артефакт 11). Видеозапись используется при приёмочном тестировании (артефакт 12) и при подготовке руководства пользователя (артефакт 13).</p>
+</div>
+</body>
+</html>

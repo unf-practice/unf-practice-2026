@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакт 11. Чек-лист и тест-кейсы</title>
+<style>
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman",Georgia,serif;font-size:14pt;line-height:1.5;color:#1a1a1a;background:#eef0f2}
+.page{max-width:165mm;margin:12mm auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);border-top:3px solid #1f4e79}
+h1{font-size:19pt;text-align:center;margin:0 0 4mm;color:#1f4e79;line-height:1.25}
+h2{font-size:15.5pt;margin:7mm 0 3mm;color:#1f4e79;border-bottom:1px solid #c9d6e3;padding-bottom:1.5mm;page-break-after:avoid}
+h3{font-size:14pt;margin:4.5mm 0 2mm;color:#2e5f8a;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify;text-indent:1.25cm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:8mm}
+li{margin:0 0 1.2mm;text-align:justify;orphans:2;widows:2}
+table{border-collapse:collapse;width:100%;font-size:12pt;margin:0 0 4mm;page-break-inside:avoid}
+th,td{border:1pt solid #9fb3c8;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+th{background:#e8eef4;font-weight:bold}
+tbody tr:nth-child(even){background:#f7f9fb}
+thead{display:table-header-group}
+pre{font-family:"Courier New",monospace;font-size:11pt;line-height:1.3;border:1px solid #b8c7d6;border-left:4px solid #1f4e79;background:#f7f9fb;padding:3mm;white-space:pre-wrap;page-break-inside:avoid;margin:0 0 4mm}
+code{font-family:"Courier New",monospace;font-size:.95em}
+.meta{font-size:11pt;color:#555;text-align:center;margin:0 0 6mm}
+@media screen{.page{padding:12mm 14mm}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0;box-shadow:none;border-top:0}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%}
+body{overflow-wrap:break-word}
+.page{width:100%;max-width:165mm}
+table{width:100%;max-width:100%;table-layout:auto;page-break-inside:auto}
+th,td{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+tr{page-break-inside:avoid}
+pre{max-width:100%;overflow-wrap:anywhere;word-break:break-word;tab-size:4}
+img{max-width:100%;height:auto}
+table:has(thead th:nth-child(6)){font-size:11pt}
+table:has(thead th:nth-child(7)){font-size:10.5pt}
+table:has(thead th:nth-child(7)) th,table:has(thead th:nth-child(7)) td{padding:1.4mm 1.8mm}
+@media screen{.page{width:auto}}
+@media print{.page{width:auto;max-width:none;padding:0}}
+</style>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"PT Serif",Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.55;color:#222}
+h1,h2,h3{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+th,td{font-family:"Segoe UI","PT Sans",Arial,sans-serif}
+.page{max-width:1000px;margin:24px auto;padding:36px 44px;border-top:4px solid #1f4e79;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:24pt;text-align:center;margin:0 0 10px}
+h2{font-size:15pt;margin:28px 0 10px;border-bottom:2px solid #d7e2ec;padding-bottom:5px}
+h3{font-size:12.5pt;margin:18px 0 8px}
+p{margin:0 0 10px;text-align:left;text-indent:0}
+li{text-align:left}
+table{font-size:9.8pt;line-height:1.35;table-layout:auto}
+th,td{padding:6px 8px;overflow-wrap:anywhere;word-break:break-word}
+table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:9.4pt}
+pre{font-size:9.2pt;padding:10px 12px;overflow-wrap:anywhere;word-break:break-word}
+blockquote{padding:8px 14px;background:#f7fafc}
+.meta{font-size:10pt}
+@media print{body{font-size:10pt}.page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}table{font-size:8.6pt}table:has(thead th:nth-child(6)),table:has(thead th:nth-child(7)){font-size:8.4pt}th,td{padding:4px 6px}pre{font-size:8.2pt}h1{font-size:18pt}h2{font-size:13pt}h3{font-size:11pt}p{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Артефакт 11. Чек-лист и тест-кейсы</h1>
+<p class="meta">Спринт 4. Контроль и внедрение · Роль: тестировщик<br>
+Вес в итоговой оценке: 6 % · Срок представления: неделя 13</p>
+<hr>
+
+<h2>1. Назначение артефакта</h2>
+<p>Артефакт содержит перечень проверок, подтверждающих соответствие решения критериям приёмки. Тест-кейсы составляются на основании критериев приёмки из технического задания (артефакт 6) и обеспечивают прослеживаемость «критерий — проверка — результат».</p>
+<p>Артефакт выполняет две функции:</p>
+<ol>
+<li>Фиксирует объём проверок до их выполнения, что исключает подгонку результатов.</li>
+<li>Служит основанием для приёмочного тестирования (артефакт 12).</li>
+</ol>
+
+<h2>2. Теоретические сведения</h2>
+<h3>2.1. Чек-лист и тест-кейс</h3>
+<p><b>Чек-лист</b> — перечень проверок без детализации шагов; применяется для быстрой верификации. <b>Тест-кейс</b> — формализованное описание проверки, включающее исходные данные, шаги, ожидаемый и фактический результаты, вердикт.</p>
+<p>Для учебного проекта требуется не менее восьми тест-кейсов, из которых не менее трёх — негативные.</p>
+
+<h3>2.2. Виды проверок</h3>
+<table>
+<thead><tr><th>Вид</th><th>Назначение</th><th>Пример</th></tr></thead>
+<tbody>
+<tr><td>Позитивная</td><td>Подтверждение штатного поведения</td><td>Согласованная скидка применяется</td></tr>
+<tr><td>Негативная</td><td>Подтверждение блокировки недопустимого действия</td><td>Несогласованная скидка не применяется</td></tr>
+<tr><td>Граничная</td><td>Проверка значения на границе условия</td><td>Скидка равна предельной величине</td></tr>
+<tr><td>Интеграционная</td><td>Проверка взаимодействия объектов</td><td>Запись документа создаёт запись регистра</td></tr>
+<tr><td>Регрессионная</td><td>Проверка отсутствия побочных эффектов</td><td>Типовой сценарий заказа не нарушен</td></tr>
+</tbody>
+</table>
+
+<h3>2.3. Прослеживаемость</h3>
+<p>Каждый тест-кейс ссылается на критерий приёмки. Критерий, не покрытый проверкой, считается непроверенным; проверка без критерия — избыточной.</p>
+
+<h2>3. Порядок выполнения</h2>
+<ol>
+<li><b>Перенести критерии приёмки</b> из артефакта 6 с сохранением нумерации.</li>
+<li><b>Составить тест-кейсы</b> по шаблону раздела 4; обеспечить покрытие каждого критерия.</li>
+<li><b>Включить негативные и граничные проверки.</b></li>
+<li><b>Выполнить проверки</b> в информационной базе; зафиксировать фактические результаты.</li>
+<li><b>Оформить вердикт</b> по каждому кейсу: пройден / не пройден.</li>
+<li><b>Составить сводку:</b> число кейсов, число пройденных, перечень дефектов.</li>
+<li><b>При наличии дефектов</b> — устранить и повторить проверку; повторный результат отразить в протоколе.</li>
+</ol>
+
+<h2>4. Шаблон тест-кейса</h2>
+<pre>TC-N. Наименование проверки
+Критерий приёмки: AC-X.Y
+Вид проверки: позитивная / негативная / граничная
+Предусловие: _________________________________________
+Шаги:
+  1. __________________________________________________
+  2. __________________________________________________
+Ожидаемый результат: _________________________________
+Фактический результат: _______________________________
+Вердикт: пройден / не пройден</pre>
+
+<h2>5. Пример (фрагмент)</h2>
+<table>
+<thead><tr><th>ID</th><th>Проверка</th><th>Критерий</th><th>Вид</th><th>Ожидаемый результат</th><th>Вердикт</th></tr></thead>
+<tbody>
+<tr><td>TC-1</td><td>Запись заказа со скидкой выше предела без согласования</td><td>AC-2.1</td><td>негативная</td><td>Запись отменена, выведено сообщение</td><td>Пройден</td></tr>
+<tr><td>TC-2</td><td>Запись заказа со скидкой выше предела после согласования</td><td>AC-2.2</td><td>позитивная</td><td>Запись выполнена</td><td>Пройден</td></tr>
+<tr><td>TC-3</td><td>Запись заказа со скидкой в пределах предела</td><td>AC-2.3</td><td>позитивная</td><td>Запись выполнена без требования согласования</td><td>Пройден</td></tr>
+<tr><td>TC-4</td><td>Скидка равна предельному значению</td><td>AC-2.3</td><td>граничная</td><td>Запись выполнена без согласования</td><td>Пройден</td></tr>
+<tr><td>TC-5</td><td>Отправка заявки командой формы</td><td>AC-3.1</td><td>позитивная</td><td>Статус изменён на «На согласовании»</td><td>Пройден</td></tr>
+<tr><td>TC-6</td><td>Доступность команды при скидке в пределах предела</td><td>AC-3.2</td><td>негативная</td><td>Команда недоступна</td><td>Пройден</td></tr>
+<tr><td>TC-7</td><td>Фиксация решения в регистре истории</td><td>AC-1.1</td><td>интеграционная</td><td>Создана запись с лицом, датой, величиной</td><td>Пройден</td></tr>
+<tr><td>TC-8</td><td>Отображение истории согласований</td><td>AC-1.2</td><td>позитивная</td><td>Решения отображаются в хронологическом порядке</td><td>Пройден</td></tr>
+<tr><td>TC-9</td><td>Повторная запись без изменения статуса</td><td>—</td><td>регрессионная</td><td>Дублирующая запись не создаётся</td><td>Пройден</td></tr>
+<tr><td>TC-10</td><td>Просроченная заявка</td><td>AC-4.1</td><td>граничная</td><td>Заявка отображается как просроченная</td><td>Пройден</td></tr>
+</tbody>
+</table>
+<p><b>Сводка:</b> выполнено 10 кейсов, пройдено 10. Дефектов не выявлено.</p>
+
+<h2>6. Дополнительно: автотест Vanessa Automation</h2>
+<p>При наличии возможности оформляется сценарий автоматизированной проверки. Файл <code>.feature</code> прикладывается к артефакту.</p>
+<pre># language: ru
+Функционал: Контроль предельной скидки
+	Сценарий: Скидка сверх предела без согласования
+		Дано Я открываю форму документа "Заказ клиента" с номером "1024"
+		И Я заполняю поле "Скидка" значением "12"
+		Когда Я нажимаю кнопку "Записать"
+		Тогда Я вижу сообщение "превышает предельную"
+		И Документ не записан</pre>
+<p>Автотест является дополнительным элементом и не заменяет ручные тест-кейсы.</p>
+
+<h2>7. Критерии приёмки</h2>
+<ul>
+<li>Составлено не менее восьми тест-кейсов.</li>
+<li>Не менее трёх кейсов являются негативными.</li>
+<li>Присутствует не менее одной граничной проверки.</li>
+<li>Каждый кейс ссылается на критерий приёмки.</li>
+<li>Каждый критерий приёмки покрыт хотя бы одним кейсом.</li>
+<li>Указаны предусловия, шаги, ожидаемый и фактический результаты.</li>
+<li>Оформлен вердикт по каждому кейсу.</li>
+<li>Составлена сводка результатов.</li>
+</ul>
+
+<h2>8. Типичные ошибки</h2>
+<table>
+<thead><tr><th>Ошибка</th><th>Последствие</th><th>Способ устранения</th></tr></thead>
+<tbody>
+<tr><td>Только позитивные проверки</td><td>Контроль не подтверждён</td><td>Добавить негативные и граничные кейсы</td></tr>
+<tr><td>Отсутствие ссылок на критерии</td><td>Нарушена прослеживаемость</td><td>Указать критерий для каждого кейса</td></tr>
+<tr><td>Ожидаемый результат сформулирован оценочно</td><td>Проверка неоднозначна</td><td>Указать наблюдаемый результат</td></tr>
+<tr><td>Фактический результат не зафиксирован</td><td>Невозможно подтвердить выполнение</td><td>Заполнить по результатам прогона</td></tr>
+<tr><td>Кейсы составлены после прогона</td><td>Подгонка результатов</td><td>Составить до выполнения</td></tr>
+<tr><td>Отсутствует сводка</td><td>Невозможно оценить полноту проверок</td><td>Составить сводную таблицу</td></tr>
+</tbody>
+</table>
+
+<h2>9. Связь со следующим артефактом</h2>
+<p>Результаты проверок представляются ИИ-заказчику при приёмочном тестировании (артефакт 12). Перечень проверок используется при подготовке руководства пользователя (артефакт 13).</p>
+</div>
+</body>
+</html>
