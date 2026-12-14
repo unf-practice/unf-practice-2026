@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub: организация практики — оглавление</title>
+<title>Практика 2026: материалы для студента</title>
 <style>
 @page{size:A4;margin:20mm 15mm 20mm 30mm}
 html,body{margin:0;padding:0}
@@ -72,6 +72,7 @@ a:hover{border-bottom-color:#1f4e79}
 .index-list li{margin:0 0 6px;text-align:left}
 .index-list a{font-weight:bold}
 .index-list .desc{color:#555;font-size:10.5pt}
+.note{background:#fff8e5;border:1px solid #f0d58a;border-left:4px solid #c58a00;padding:10px 14px;margin:0 0 18px}
 th,td{overflow-wrap:break-word;word-break:normal}
 @media print{a{color:#000;border-bottom:0}.toc{page-break-inside:avoid}}
 </style>
@@ -79,30 +80,28 @@ th,td{overflow-wrap:break-word;word-break:normal}
 <body>
 <div class="page">
 <p class="meta"><a href="../index.html">← Общее оглавление комплекта</a></p>
-<h1>GitHub: организация практики</h1>
-<p class="meta">Документы преподавателя и студента<br>
-HTML-версии для чтения · исходники — в каталогах GitHub_преподаватель и GitHub_шаблон</p>
+<h1>Практика 2026: материалы для студента</h1>
+<p class="meta">Инструкции · программа · критерии · шаблон</p>
 <hr>
-<p>Раздел описывает, как развернуть организацию GitHub, опубликовать шаблон и репозиторий преподавателя, выдать репозиторий студенту, провести пилот и проверять срезы. Начните с полного сценария внедрения, затем используйте отдельные документы как справочник.</p>
+<p>Материалы для выполнения индивидуального микро-проекта. Работа ведётся в личном публичном репозитории, созданном из <a href="https://github.com/unf-practice/unf-practice-template">шаблона</a>. Заявка на сдачу открывается в публичном репозитории <a href="https://github.com/unf-practice/unf-practice-2026">unf-practice-2026</a>.</p><div class="note">Начните с инструкции, затем изучите программу и критерии. Внутренние документы преподавателя студентам не нужны.</div>
 <h2>С чего начать</h2>
 <ul class="index-list">
-<li><a href="Внедрение_GitHub.html">Внедрение GitHub: полный сценарий</a><br><span class="desc">организация, шаблон, репозиторий преподавателя, пилот, тиражирование</span></li>
-<li><a href="Организация_GitHub.html">Организация пространства GitHub</a><br><span class="desc">репозитории, команды, права, защита истории, приём сдач</span></li>
-<li><a href="Репозиторий_преподавателя.html">Репозиторий преподавателя</a><br><span class="desc">состав комплекта, первичная настройка, сбор отчётов</span></li>
-<li><a href="Инструкции.html">Инструкции</a><br><span class="desc">навигация по инструкциям и порядок обновления шаблона</span></li>
-</ul><h2>Проверка</h2>
+<li><a href="Инструкция_студенту.html">Инструкция по работе с репозиторием</a><br><span class="desc">создание репозитория, загрузка файлов, Release, тег, issue</span></li>
+<li><a href="Сдача_контрольной_точки.html">Сдача контрольной точки</a><br><span class="desc">краткая памятка по тегу, SHA и заявке</span></li>
+</ul>
+<h2>Задание</h2>
+<ul class="index-list">
+<li><a href="Программа_практики.html">Программа практики</a><br><span class="desc">цели, календарь, 15 артефактов, критерии и порядок приёма</span></li>
+<li><a href="Приложение_А_Промпт_ИИ_Заказчика.html">Приложение А: ИИ-заказчик</a><br><span class="desc">системный промпт, методика интервью, UAT</span></li>
+</ul>
+<h2>Критерии</h2>
 <ul class="index-list">
 <li><a href="Рубрика_оценивания.html">Рубрика оценивания</a><br><span class="desc">критерии и веса 15 артефактов</span></li>
 <li><a href="Чек-лист_среза.html">Чек-лист среза</a><br><span class="desc">что проверить в контрольной точке</span></li>
-</ul><h2>Студенту</h2>
+</ul>
+<h2>Шаблон</h2>
 <ul class="index-list">
 <li><a href="Карточка_студента.html">Карточка студенческого репозитория</a><br><span class="desc">поля README.md, карта каталогов, правила</span></li>
-<li><a href="Инструкция_студенту.html">Инструкция по работе с репозиторием</a><br><span class="desc">создание репозитория, загрузка файлов, Release, тег, issue</span></li>
-<li><a href="Сдача_контрольной_точки.html">Сдача контрольной точки</a><br><span class="desc">краткая памятка по тегу, SHA и заявке</span></li>
-</ul><h2>Справочное</h2>
-<ul class="index-list">
-<li><a href="00_Задание.html">00_Задание: состав материалов</a><br><span class="desc">какие документы копируются в задание</span></li>
-<li><a href="Шаблон_issue.html">Шаблон issue «Сдача спринта»</a><br><span class="desc">служебный шаблон заявки</span></li>
 </ul>
 <hr>
 <p class="meta">Страницы собраны из Markdown-документов. После правки исходников запустите <code>tools/build_github_html.py</code>.</p>

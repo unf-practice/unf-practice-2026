@@ -72,13 +72,14 @@ a:hover{border-bottom-color:#1f4e79}
 .index-list li{margin:0 0 6px;text-align:left}
 .index-list a{font-weight:bold}
 .index-list .desc{color:#555;font-size:10.5pt}
+.note{background:#fff8e5;border:1px solid #f0d58a;border-left:4px solid #c58a00;padding:10px 14px;margin:0 0 18px}
 th,td{overflow-wrap:break-word;word-break:normal}
 @media print{a{color:#000;border-bottom:0}.toc{page-break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="page">
-<p class="meta"><a href="index.html">Оглавление GitHub</a> · <a href="../index.html">Общее оглавление</a></p>
+<p class="meta"><a href="index.html">Оглавление «Студенту»</a> · <a href="../index.html">Общее оглавление</a></p>
 <h1 id="-">Чек-лист среза</h1>
 <p class="meta">Проверка контрольной точки по спринтам</p>
 <hr>
@@ -93,6 +94,7 @@ th,td{overflow-wrap:break-word;word-break:normal}
 </div>
 
 <h2 id="_1">Автоматическая проверка</h2>
+<p>Из корня студенческого репозитория:</p>
 <pre><code class="language-bash">python scripts/validate.py --root &lt;путь-к-репозиторию&gt; --sprint &lt;N&gt;
 python scripts/check_history.py --repo &lt;путь-к-репозиторию&gt; --tag sprint-&lt;N&gt; --sprint &lt;N&gt;
 </code></pre>
